@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Brush+Script&family=Noto+Serif+KR:wght@300;500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@500;700&family=Pinyon+Script&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -16,7 +16,7 @@
     html, body {
       width: 100%;
       min-height: 100%;
-      background-color: #f4efe4;
+      background-color: #f9f7f2;
       color: #1c1a17;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -137,9 +137,10 @@
     .card.is-fallback .fallback { display: flex; }
 
     .fallback-title {
-      font-family: "Gowun Batang", serif;
+      font-family: "EB Garamond", "Cormorant Garamond", serif;
       font-size: 13px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+      line-height: 1.3;
     }
 
     .fallback-seal {
@@ -164,14 +165,16 @@
     }
 
     .name {
-      font-family: "Nanum Brush Script", cursive;
+      font-family: "Pinyon Script", "Cormorant Garamond", cursive;
+      font-weight: 400;
       color: #151412;
-      line-height: 1;
+      line-height: 1.05;
       letter-spacing: 0.01em;
     }
 
     .ho {
-      font-family: "Gowun Batang", serif;
+      font-family: "Cormorant Garamond", "EB Garamond", serif;
+      font-style: italic;
       color: #5c5346;
     }
 
@@ -194,19 +197,19 @@
     }
 
     .work {
-      font-family: "Gowun Batang", serif;
+      font-family: "EB Garamond", "Cormorant Garamond", serif;
       color: #3f3a32;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.35;
       padding: 0 1px 1px;
     }
 
-    .tier-1 .name { font-size: 30px; }
-    .tier-2 .name { font-size: 26px; }
+    .tier-1 .name { font-size: 28px; }
+    .tier-2 .name { font-size: 25px; }
     .tier-3 .name { font-size: 23px; }
     .tier-4 .name { font-size: 21px; }
-    .tier-1 .ho, .tier-2 .ho { font-size: 12px; }
-    .tier-3 .ho, .tier-4 .ho { font-size: 11px; }
+    .tier-1 .ho, .tier-2 .ho { font-size: 14px; }
+    .tier-3 .ho, .tier-4 .ho { font-size: 13px; }
 
     .lightbox {
       position: fixed;
@@ -258,9 +261,10 @@
     .lightbox-caption {
       margin-top: 10px;
       text-align: center;
-      font-family: "Gowun Batang", serif;
+      font-family: "Cormorant Garamond", "EB Garamond", serif;
+      font-style: italic;
       color: #2c271f;
-      font-size: 15px;
+      font-size: 18px;
     }
 
     @media (max-width: 1180px) {
@@ -277,15 +281,15 @@
       .tier-1 .fallback, .tier-2 .fallback, .tier-3 .fallback, .tier-4 .fallback,
       .card.tall .frame img, .card.tall .fallback { height: 118px; }
       .card.wide .frame img, .card.wide .fallback { height: 132px; }
-      .tier-1 .name { font-size: 26px; }
-      .tier-2 .name { font-size: 23px; }
+      .tier-1 .name { font-size: 24px; }
+      .tier-2 .name { font-size: 22px; }
     }
   </style>
 </head>
 <body>
-  <main id="album" aria-label="조선의 예술가들"></main>
+  <main id="album" aria-label="Joseon artists"></main>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Artwork viewer">
     <div class="lightbox-panel">
       <img id="lightbox-image" alt="" />
       <div class="lightbox-fallback" id="lightbox-fallback">
@@ -303,43 +307,43 @@
       "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=960";
 
     const artists = [
-      { tier: 1, name: "김홍도", ho: "단원", hanja: "檀園", seal: "檀", work: "씨름", works: "씨름 · 서당 · 무동 · 군선도 · 금강사군첩", file: "Danwon Ssireum.jpg" },
-      { tier: 1, name: "신윤복", ho: "혜원", hanja: "蕙園", seal: "蕙", work: "단오풍정", works: "미인도 · 단오풍정 · 월하정인 · 연소답청", file: "Hyewon-Dano.pungjeong.jpg" },
-      { tier: 1, name: "정선", ho: "겸재", hanja: "謙齋", seal: "謙", work: "인왕제색도", works: "인왕제색도 · 금강전도 · 박연폭포", file: "Inwangjesaekdo.jpg" },
-      { tier: 1, name: "김정희", ho: "추사", hanja: "秋史", seal: "秋", work: "세한도", works: "세한도 · 불이선란도 · 추사체", file: "Sehando.jpg" },
-      { tier: 1, name: "안견", ho: "현동자", hanja: "玄洞子", seal: "堅", work: "몽유도원도", works: "몽유도원도 · 사시팔경도", file: "Mongyudowondo.jpg" },
+      { tier: 1, name: "Kim Hong-do", ho: "Danwon", hanja: "檀園", seal: "檀", work: "Ssireum (Wrestling)", file: "Danwon Ssireum.jpg" },
+      { tier: 1, name: "Shin Yun-bok", ho: "Hyewon", hanja: "蕙園", seal: "蕙", work: "Dano Festival", file: "Hyewon-Dano.pungjeong.jpg" },
+      { tier: 1, name: "Jeong Seon", ho: "Gyeomjae", hanja: "謙齋", seal: "謙", work: "Clearing After Rain at Mt. Inwang", file: "Inwangjesaekdo.jpg" },
+      { tier: 1, name: "Kim Jeong-hui", ho: "Chusa", hanja: "秋史", seal: "秋", work: "Sehando (Winter Scene)", file: "Sehando.jpg" },
+      { tier: 1, name: "An Gyeon", ho: "Hyeondongja", hanja: "玄洞子", seal: "堅", work: "Dream Journey to the Peach Blossom Land", file: "Mongyudowondo.jpg" },
 
-      { tier: 2, name: "장승업", ho: "오원", hanja: "吾園", seal: "吾", work: "쌍마인물도", works: "군마도 · 삼인문년도 · 홍백매도", file: "Owon-Ssangma.inmuldo-detail.jpg" },
-      { tier: 2, name: "신사임당", ho: "사임당", hanja: "師任堂", seal: "師", work: "초충도", works: "초충도 · 묵포도도 · 자리도", file: "Chochungdo 01.jpg" },
-      { tier: 2, name: "심사정", ho: "현재", hanja: "玄齋", seal: "玄", work: "밤섬도", works: "촉잔도권 · 하마선인도 · 강상야박도", file: "Bamseom by Shim sa-jeong.jpg" },
-      { tier: 2, name: "김득신", ho: "긍재", hanja: "兢齋", seal: "兢", work: "파적도", works: "파적도 · 야묘도추 · 강상회음", file: "Geungjae-Pajeokdo.jpg" },
-      { tier: 2, name: "변상벽", ho: "화재", hanja: "和齋", seal: "和", work: "묘작도", works: "묘작도 · 국정추묘 · 계도", file: "Korean art-Byeon Sangbyeok-Myojakdo-Painting of Cats and Sparrows-01.jpg" },
-      { tier: 2, name: "이인문", ho: "고송유수관도인", hanja: "古松", seal: "古", work: "강산무진도", works: "강산무진도 · 누각산수도", file: "Gangsanmujindo.jpg" },
-      { tier: 2, name: "강세황", ho: "표암", hanja: "豹菴", seal: "豹", work: "영통동구도", works: "영통동구도 · 자화상 · 벽오청서도", file: "Korea-Kang Sehwang-Yeongtong donggudo.jpg" },
+      { tier: 2, name: "Jang Seung-eop", ho: "Owon", hanja: "吾園", seal: "吾", work: "Two Horses and Figures", file: "Owon-Ssangma.inmuldo-detail.jpg" },
+      { tier: 2, name: "Shin Saimdang", ho: "Saimdang", hanja: "師任堂", seal: "師", work: "Insects and Plants", file: "Chochungdo 01.jpg" },
+      { tier: 2, name: "Sim Sa-jeong", ho: "Hyeonjae", hanja: "玄齋", seal: "玄", work: "Bamseom Island", file: "Bamseom by Shim sa-jeong.jpg" },
+      { tier: 2, name: "Kim Deuk-sin", ho: "Geungjae", hanja: "兢齋", seal: "兢", work: "Enjoying Leisure", file: "Geungjae-Pajeokdo.jpg" },
+      { tier: 2, name: "Byeon Sang-byeok", ho: "Hwajae", hanja: "和齋", seal: "和", work: "Cats and Sparrows", file: "Korean art-Byeon Sangbyeok-Myojakdo-Painting of Cats and Sparrows-01.jpg" },
+      { tier: 2, name: "Yi In-mun", ho: "Gosong", hanja: "古松", seal: "古", work: "Endless Rivers and Mountains", file: "Gangsanmujindo.jpg" },
+      { tier: 2, name: "Kang Se-hwang", ho: "Pyoam", hanja: "豹菴", seal: "豹", work: "Entrance to Yeongtong Valley", file: "Korea-Kang Sehwang-Yeongtong donggudo.jpg" },
 
-      { tier: 3, name: "윤두서", ho: "공재", hanja: "恭齋", seal: "恭", work: "자화상", works: "자화상 · 백마도 · 채애도", file: "Yun Du-seo.jpg" },
-      { tier: 3, name: "조속", ho: "창강", hanja: "滄江", seal: "滄", work: "노수서작도", works: "금궤도 · 노수서작도", file: "" },
-      { tier: 3, name: "이암", ho: "정중", hanja: "靜仲", seal: "靜", work: "모견도", works: "화조구자도 · 모견도 · 송하모견도", file: "Mogyeon.jpg" },
-      { tier: 3, name: "이정", ho: "탄은", hanja: "灘隱", seal: "灘", work: "풍죽도", works: "풍죽도 · 묵죽도 · 월죽도", file: "Bamboo in Wind, Yi Jeong.jpg" },
-      { tier: 3, name: "김명국", ho: "연담", hanja: "蓮潭", seal: "蓮", work: "달마도", works: "달마도 · 설중귀려도 · 수로도", file: "Dalmado.jpg" },
-      { tier: 3, name: "허련", ho: "소치", hanja: "小癡", seal: "小", work: "선면산수도", works: "선면산수도 · 목단도 · 묵매도", file: "" },
-      { tier: 3, name: "정수영", ho: "지우재", hanja: "之又齋", seal: "之", work: "해산첩", works: "한강임진강명승도권 · 해산첩", file: "" },
-      { tier: 3, name: "전기", ho: "고람", hanja: "古藍", seal: "古", work: "매화초옥도", works: "매화초옥도 · 계산포무도", file: "Plum blossom thatched house by Jeon gi.jpg" },
-      { tier: 3, name: "조희룡", ho: "우봉", hanja: "又峰", seal: "又", work: "매화서옥도", works: "홍매대련 · 매화서옥도", file: "Maehwaseo.jpg" },
-      { tier: 3, name: "최북", ho: "칠칠", hanja: "七七", seal: "七", work: "표훈사도", works: "풍설야귀인도 · 공산무인도", file: "Choi Buk, Pyohun Temple.jpg" },
+      { tier: 3, name: "Yun Du-seo", ho: "Gongjae", hanja: "恭齋", seal: "恭", work: "Self-portrait", file: "Yun Du-seo.jpg" },
+      { tier: 3, name: "Jo Sok", ho: "Changgang", hanja: "滄江", seal: "滄", work: "Magpies on an Old Tree", file: "" },
+      { tier: 3, name: "Yi Am", ho: "Jeongjung", hanja: "靜仲", seal: "靜", work: "Mother Dog and Puppies", file: "Mogyeon.jpg" },
+      { tier: 3, name: "Yi Jeong", ho: "Taneun", hanja: "灘隱", seal: "灘", work: "Bamboo in the Wind", file: "Bamboo in Wind, Yi Jeong.jpg" },
+      { tier: 3, name: "Kim Myeong-guk", ho: "Yeondam", hanja: "蓮潭", seal: "蓮", work: "Bodhidharma", file: "Dalmado.jpg" },
+      { tier: 3, name: "Heo Ryeon", ho: "Sochi", hanja: "小癡", seal: "小", work: "Fan Landscape", file: "" },
+      { tier: 3, name: "Jeong Su-yeong", ho: "Jiwoojae", hanja: "之又齋", seal: "之", work: "Album of Seas and Mountains", file: "" },
+      { tier: 3, name: "Jeon Gi", ho: "Goram", hanja: "古藍", seal: "古", work: "Plum Blossoms and Thatched Cottage", file: "Plum blossom thatched house by Jeon gi.jpg" },
+      { tier: 3, name: "Jo Hui-ryong", ho: "Ubong", hanja: "又峰", seal: "又", work: "Plum Blossoms and Study", file: "Maehwaseo.jpg" },
+      { tier: 3, name: "Choe Buk", ho: "Chilchil", hanja: "七七", seal: "七", work: "Pyohun Temple", file: "Choi Buk, Pyohun Temple.jpg" },
 
-      { tier: 4, name: "이인상", ho: "능호관", hanja: "凌壺觀", seal: "凌", work: "설송도", works: "설송도 · 송하수월도", file: "" },
-      { tier: 4, name: "김수철", ho: "북산", hanja: "北山", seal: "北", work: "송계한담도", works: "송계한담도 · 춘경산수도", file: "" },
-      { tier: 4, name: "홍세섭", ho: "석창", hanja: "石窓", seal: "石", work: "유압도", works: "유압도 · 야안도 · 웅계도", file: "" },
-      { tier: 4, name: "남계우", ho: "일호", hanja: "一濠", seal: "蝶", work: "화접도", works: "군접도 · 화접도", file: "Nam.Gyewoo-Hwajeopdo-Hoam.jpg" },
-      { tier: 4, name: "장한종", ho: "옥산", hanja: "玉山", seal: "玉", work: "어해도", works: "어해도 · 책가도", file: "" },
-      { tier: 4, name: "이형록", ho: "송석", hanja: "松石", seal: "松", work: "책거리", works: "책가도 · 책거리", file: "Chaekgeori, 1864-1872, Lee EungRok.jpg" },
-      { tier: 4, name: "어몽룡", ho: "설곡", hanja: "雪谷", seal: "雪", work: "월매도", works: "월매도 · 묵매도", file: "어몽룡 월매도.jpg" },
-      { tier: 4, name: "황집중", ho: "영운", hanja: "影雲", seal: "影", work: "묵포도도", works: "묵포도도", file: "" },
-      { tier: 4, name: "유숙", ho: "혜산", hanja: "蕙山", seal: "蕙", work: "대쾌도", works: "대쾌도 · 화조도", file: "Yu Suk, Daekwaedo.jpg" },
-      { tier: 4, name: "이한철", ho: "희원", hanja: "希園", seal: "希", work: "추사영정", works: "추사영정 · 화조도", file: "Kim Jeong-hui.jpg" },
-      { tier: 4, name: "신위", ho: "자하", hanja: "紫霞", seal: "紫", work: "묵죽도", works: "묵죽도 · 풍죽도", file: "Sin Wi, Bamboos (1840).jpg" },
-      { tier: 4, name: "이징", ho: "허주", hanja: "虛舟", seal: "虛", work: "니금산수도", works: "니금산수도 · 산수도", file: "" }
+      { tier: 4, name: "Yi In-sang", ho: "Neunghogwan", hanja: "凌壺觀", seal: "凌", work: "Pine Tree in Snow", file: "" },
+      { tier: 4, name: "Kim Su-cheol", ho: "Buksan", hanja: "北山", seal: "北", work: "Cold Stream among Pines", file: "" },
+      { tier: 4, name: "Hong Se-seop", ho: "Seokchang", hanja: "石窓", seal: "石", work: "Ducks at Play", file: "" },
+      { tier: 4, name: "Nam Gye-u", ho: "Ilho", hanja: "一濠", seal: "蝶", work: "Flowers and Butterflies", file: "Nam.Gyewoo-Hwajeopdo-Hoam.jpg" },
+      { tier: 4, name: "Jang Han-jong", ho: "Oksan", hanja: "玉山", seal: "玉", work: "Fish and Crabs", file: "" },
+      { tier: 4, name: "Yi Hyeong-rok", ho: "Songseok", hanja: "松石", seal: "松", work: "Chaekgeori (Books and Scholars' Accoutrements)", file: "Chaekgeori, 1864-1872, Lee EungRok.jpg" },
+      { tier: 4, name: "Eo Mong-ryong", ho: "Seolgok", hanja: "雪谷", seal: "雪", work: "Plum Blossoms under the Moon", file: "\uc5b4\ubabd\ub8e1 \uc6d4\ub9e4\ub3c4.jpg" },
+      { tier: 4, name: "Hwang Jip-jung", ho: "Yeongun", hanja: "影雲", seal: "影", work: "Ink Grapes", file: "" },
+      { tier: 4, name: "Yu Suk", ho: "Hyesan", hanja: "蕙山", seal: "蕙", work: "Great Delight", file: "Yu Suk, Daekwaedo.jpg" },
+      { tier: 4, name: "Yi Han-cheol", ho: "Huiwon", hanja: "希園", seal: "希", work: "Portrait of Chusa", file: "Kim Jeong-hui.jpg" },
+      { tier: 4, name: "Sin Wi", ho: "Jaha", hanja: "紫霞", seal: "紫", work: "Ink Bamboo", file: "Sin Wi, Bamboos (1840).jpg" },
+      { tier: 4, name: "Yi Jing", ho: "Heoju", hanja: "虛舟", seal: "虛", work: "Gold-pigment Landscape", file: "" }
     ];
 
     const album = document.getElementById("album");
@@ -372,7 +376,7 @@
         return;
       }
       lightbox.classList.remove("is-fallback");
-      lightboxImage.alt = artist.name + " " + artist.work;
+      lightboxImage.alt = artist.name + ", " + artist.work;
       lightboxImage.onerror = function () {
         lightbox.classList.add("is-fallback");
       };
@@ -405,7 +409,7 @@
           card.className = "card" + (tall ? " tall" : "") + (wide ? " wide" : "");
           card.tabIndex = 0;
           card.setAttribute("role", "button");
-          card.setAttribute("aria-label", artist.name + " " + artist.work);
+          card.setAttribute("aria-label", artist.name + ", " + artist.work);
 
           const rotate = (rand() - 0.5) * 5.4;
           const shift = (rand() - 0.5) * 8;
@@ -416,7 +420,7 @@
           frame.className = "frame";
 
           const img = document.createElement("img");
-          img.alt = artist.name + " " + artist.work;
+          img.alt = artist.name + ", " + artist.work;
           img.loading = "lazy";
           img.decoding = "async";
 
