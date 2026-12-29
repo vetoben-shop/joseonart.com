@@ -35,6 +35,64 @@
 
     body.monograph-open { overflow: hidden; }
 
+
+    .site-tabs {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Cormorant Garamond", "EB Garamond", serif;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: #5c5346;
+    }
+
+    .site-tabs a {
+      position: relative;
+      color: inherit;
+      text-decoration: none;
+      padding: 2px 0 5px;
+    }
+
+    .site-tabs a.active {
+      color: #151412;
+    }
+
+    .site-tabs a.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 4px;
+      height: 4px;
+      margin-left: -2px;
+      border-radius: 50%;
+      background: #9e2a2b;
+    }
+
+    .site-tabs .dot-sep {
+      opacity: 0.55;
+      letter-spacing: 0;
+    }
+
+    .view {
+      display: none;
+      opacity: 0;
+    }
+
+    .view.active {
+      display: block;
+      animation: viewfade 0.38s ease forwards;
+    }
+
+    @keyframes viewfade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
     .masthead {
       width: 100%;
       max-width: 1440px;
@@ -92,7 +150,8 @@
       transform: rotate(-8deg);
     }
 
-    #album {
+    #album,
+    #ornaments {
       width: 100%;
       max-width: 1440px;
       margin: 0 auto;
@@ -487,16 +546,17 @@
     }
 
     @media (max-width: 1024px) {
-      #album { padding: 8px 28px 56px; }
+      #album, #ornaments { padding: 8px 28px 56px; }
       .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 22px; }
     }
 
     @media (max-width: 760px) {
-      .masthead { padding: 36px 16px 18px; }
+      .site-tabs { top: 12px; right: 12px; font-size: 12px; letter-spacing: 0.14em; }
+      .masthead { padding: 48px 16px 18px; }
       .masthead h1 { letter-spacing: 0.02em; }
       .masthead-sub { letter-spacing: 0.16em; }
       .masthead-mark { margin-top: 16px; max-width: 200px; }
-      #album { padding: 4px 16px 48px; }
+      #album, #ornaments { padding: 4px 16px 48px; }
       .tier { margin-bottom: 28px; }
       .tier-grid { grid-template-columns: 1fr; gap: 24px; }
       .name { font-size: 26px; }
@@ -510,22 +570,43 @@
   </style>
 </head>
 <body>
-  <header class="masthead">
-    <h1>34 Masters of Joseon</h1>
-    <p class="masthead-sub">Timeless Spirits of Korean Art · 1392–1897</p>
-    <div class="masthead-mark" aria-hidden="true">
-      <span></span>
-      <div class="masthead-seal">朝</div>
-      <span></span>
-    </div>
-  </header>
-  <main id="album" aria-label="Joseon artists"></main>
+  <nav class="site-tabs" aria-label="Gallery views">
+    <a href="#masters" id="tab-masters">Masters</a>
+    <span class="dot-sep" aria-hidden="true">·</span>
+    <a href="#ornaments" id="tab-ornaments">Ornaments</a>
+  </nav>
+
+  <div class="view active" id="view-masters">
+    <header class="masthead">
+      <h1>34 Masters of Joseon</h1>
+      <p class="masthead-sub">Timeless Spirits of Korean Art · 1392–1897</p>
+      <div class="masthead-mark" aria-hidden="true">
+        <span></span>
+        <div class="masthead-seal">朝</div>
+        <span></span>
+      </div>
+    </header>
+    <main id="album" aria-label="Joseon artists"></main>
+  </div>
+
+  <div class="view" id="view-ornaments">
+    <header class="masthead">
+      <h1>Royal Ornaments of Joseon</h1>
+      <p class="masthead-sub">Jade, Gold, Cloisonné &amp; the Poetics of Adornment · 1392–1897</p>
+      <div class="masthead-mark" aria-hidden="true">
+        <span></span>
+        <div class="masthead-seal">寶</div>
+        <span></span>
+      </div>
+    </header>
+    <main id="ornaments" class="album-grid" aria-label="Joseon ornaments"></main>
+  </div>
 
   <div class="monograph" id="monograph" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="monograph-name">
     <div class="monograph-sheet" id="monograph-sheet">
       <button class="monograph-close" id="monograph-close" type="button" aria-label="Close monograph">&times;</button>
       <article class="monograph-inner">
-        <p class="monograph-kicker">Editorial Monograph</p>
+        <p class="monograph-kicker" id="monograph-kicker">Editorial Monograph</p>
         <header class="monograph-head">
           <div>
             <h1 class="monograph-name" id="monograph-name"></h1>
@@ -553,15 +634,15 @@
           <p id="monograph-epitaph"></p>
         </section>
         <section class="monograph-section">
-          <h2>The Origin &amp; Birth</h2>
+          <h2 id="section-origin-title">The Origin &amp; Birth</h2>
           <p id="monograph-origin"></p>
         </section>
         <section class="monograph-section">
-          <h2>The Masterpiece &amp; Secret</h2>
+          <h2 id="section-masterpiece-title">The Masterpiece &amp; Secret</h2>
           <p id="monograph-masterpiece"></p>
         </section>
         <section class="monograph-section">
-          <h2>Trials &amp; Final Chapter</h2>
+          <h2 id="section-trials-title">Trials &amp; Final Chapter</h2>
           <p id="monograph-trials"></p>
         </section>
         <section class="monograph-section">
@@ -578,6 +659,7 @@
   </div>
 
   <script src="assets/data/artists.js"></script>
+  <script src="assets/data/ornaments.js"></script>
   <script>
     const commons = (file) =>
       "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=800";
@@ -585,21 +667,26 @@
       "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=1400";
 
     const artists = window.JOSEON_ARTISTS || [];
+    const ornaments = window.JOSEON_ORNAMENTS || [];
     const album = document.getElementById("album");
+    const ornamentAlbum = document.getElementById("ornaments");
     const monograph = document.getElementById("monograph");
     const sheet = document.getElementById("monograph-sheet");
     const image = document.getElementById("monograph-image");
     let currentIndex = 0;
     let lastFocus = null;
+    let currentView = "masters";
+    let currentItems = artists;
 
     function markFallback(card) {
       card.classList.add("is-fallback");
     }
 
     function fillMonograph(artist) {
+      const ornamentMode = currentView === "ornaments";
       document.getElementById("monograph-name").textContent = artist.name;
       document.getElementById("monograph-ho").textContent = artist.ho;
-      document.getElementById("monograph-hanja").textContent = artist.hanja;
+      document.getElementById("monograph-hanja").textContent = artist.hanja || "";
       document.getElementById("monograph-seal").textContent = artist.seal;
       document.getElementById("monograph-years").textContent = artist.years + " · " + artist.era;
       document.getElementById("monograph-work").textContent = artist.work;
@@ -611,6 +698,12 @@
       document.getElementById("monograph-legacy").textContent = artist.legacy;
       document.getElementById("monograph-fallback-title").textContent = artist.work;
       document.getElementById("monograph-fallback-seal").textContent = artist.seal;
+      document.getElementById("monograph-kicker").textContent = ornamentMode ? "Ornament Study" : "Editorial Monograph";
+      document.getElementById("section-origin-title").textContent = ornamentMode ? "Materials & Symbolism" : "The Origin & Birth";
+      document.getElementById("section-masterpiece-title").textContent = ornamentMode ? "Court & Women's Lives" : "The Masterpiece & Secret";
+      document.getElementById("section-trials-title").textContent = ornamentMode ? "Craft & Making" : "Trials & Final Chapter";
+      document.getElementById("monograph-prev").innerHTML = ornamentMode ? "&larr; Previous Ornament" : "&larr; Previous Artist";
+      document.getElementById("monograph-next").innerHTML = ornamentMode ? "Next Ornament &rarr;" : "Next Artist &rarr;";
       image.alt = artist.name + ", " + artist.work;
 
       monograph.classList.remove("is-fallback");
@@ -631,7 +724,7 @@
     function openMonograph(index) {
       currentIndex = index;
       lastFocus = document.activeElement;
-      fillMonograph(artists[currentIndex]);
+      fillMonograph(currentItems[currentIndex]);
       monograph.classList.add("open");
       monograph.setAttribute("aria-hidden", "false");
       document.body.classList.add("monograph-open");
@@ -654,90 +747,128 @@
     }
 
     function stepArtist(delta) {
-      currentIndex = (currentIndex + delta + artists.length) % artists.length;
-      fillMonograph(artists[currentIndex]);
+      currentIndex = (currentIndex + delta + currentItems.length) % currentItems.length;
+      fillMonograph(currentItems[currentIndex]);
     }
 
-    function render() {
-      album.innerHTML = "";
+    function makeCard(item, index, onOpen) {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", item.name + ", " + item.work);
 
+      const frame = document.createElement("div");
+      frame.className = "frame";
+
+      const img = document.createElement("img");
+      img.alt = item.name + ", " + item.work;
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      const fallback = document.createElement("div");
+      fallback.className = "fallback";
+      fallback.innerHTML =
+        '<div class="fallback-title">' + item.work + "</div>" +
+        '<div class="fallback-seal">' + item.seal + "</div>";
+
+      if (item.file) {
+        img.src = commons(item.file);
+        img.addEventListener("error", function () {
+          markFallback(card);
+        });
+      } else {
+        markFallback(card);
+      }
+
+      frame.appendChild(img);
+      frame.appendChild(fallback);
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.innerHTML =
+        '<div class="name">' + item.name + "</div>" +
+        '<div class="identity">' +
+          '<span class="ho">' + item.ho + "</span>" +
+          (item.hanja ? '<span class="dot">·</span><span class="hanja">' + item.hanja + "</span>" : "") +
+          '<span class="seal">' + item.seal + "</span>" +
+        "</div>";
+
+      const work = document.createElement("div");
+      work.className = "work";
+      work.textContent = item.work;
+
+      card.appendChild(frame);
+      card.appendChild(meta);
+      card.appendChild(work);
+
+      const activate = function () { onOpen(index); };
+      card.addEventListener("click", activate);
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate();
+        }
+      });
+      return card;
+    }
+
+    function renderArtists() {
+      album.innerHTML = "";
       [1, 2, 3, 4].forEach((tier) => {
         const section = document.createElement("section");
         section.className = "tier tier-" + tier;
         section.setAttribute("aria-label", "Tier " + tier);
-
         const grid = document.createElement("div");
         grid.className = "tier-grid";
-
-        artists.filter((a) => a.tier === tier).forEach((artist) => {
-          const card = document.createElement("article");
-          card.className = "card";
-          card.tabIndex = 0;
-          card.setAttribute("role", "button");
-          card.setAttribute("aria-label", artist.name + ", " + artist.work);
-
-          const frame = document.createElement("div");
-          frame.className = "frame";
-
-          const img = document.createElement("img");
-          img.alt = artist.name + ", " + artist.work;
-          img.loading = "lazy";
-          img.decoding = "async";
-
-          const fallback = document.createElement("div");
-          fallback.className = "fallback";
-          fallback.innerHTML =
-            '<div class="fallback-title">' + artist.work + "</div>" +
-            '<div class="fallback-seal">' + artist.seal + "</div>";
-
-          if (artist.file) {
-            img.src = commons(artist.file);
-            img.addEventListener("error", function () {
-              markFallback(card);
-            });
-          } else {
-            markFallback(card);
-          }
-
-          frame.appendChild(img);
-          frame.appendChild(fallback);
-
-          const meta = document.createElement("div");
-          meta.className = "meta";
-          meta.innerHTML =
-            '<div class="name">' + artist.name + "</div>" +
-            '<div class="identity">' +
-              '<span class="ho">' + artist.ho + "</span>" +
-              '<span class="dot">·</span>' +
-              '<span class="hanja">' + artist.hanja + "</span>" +
-              '<span class="seal">' + artist.seal + "</span>" +
-            "</div>";
-
-          const work = document.createElement("div");
-          work.className = "work";
-          work.textContent = artist.work;
-
-          card.appendChild(frame);
-          card.appendChild(meta);
-          card.appendChild(work);
-
-          const activate = function () {
-            openMonograph(artists.indexOf(artist));
-          };
-          card.addEventListener("click", activate);
-          card.addEventListener("keydown", function (e) {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              activate();
-            }
-          });
-
-          grid.appendChild(card);
+        artists.forEach((artist, index) => {
+          if (artist.tier !== tier) return;
+          grid.appendChild(makeCard(artist, index, function (i) {
+            currentItems = artists;
+            currentView = "masters";
+            openMonograph(i);
+          }));
         });
-
         section.appendChild(grid);
         album.appendChild(section);
       });
+    }
+
+    function renderOrnaments() {
+      ornamentAlbum.innerHTML = "";
+      const section = document.createElement("section");
+      section.className = "tier";
+      section.setAttribute("aria-label", "Joseon ornaments");
+      const grid = document.createElement("div");
+      grid.className = "tier-grid";
+      ornaments.forEach((item, index) => {
+        grid.appendChild(makeCard(item, index, function (i) {
+          currentItems = ornaments;
+          currentView = "ornaments";
+          openMonograph(i);
+        }));
+      });
+      section.appendChild(grid);
+      ornamentAlbum.appendChild(section);
+    }
+
+    function setView(view) {
+      currentView = view === "ornaments" ? "ornaments" : "masters";
+      currentItems = currentView === "ornaments" ? ornaments : artists;
+      const mastersView = document.getElementById("view-masters");
+      const ornamentsView = document.getElementById("view-ornaments");
+      mastersView.classList.toggle("active", currentView === "masters");
+      ornamentsView.classList.toggle("active", currentView === "ornaments");
+      mastersView.setAttribute("aria-hidden", currentView === "masters" ? "false" : "true");
+      ornamentsView.setAttribute("aria-hidden", currentView === "ornaments" ? "false" : "true");
+      document.getElementById("tab-masters").classList.toggle("active", currentView === "masters");
+      document.getElementById("tab-ornaments").classList.toggle("active", currentView === "ornaments");
+      if (monograph.classList.contains("open")) closeMonograph();
+      window.scrollTo(0, 0);
+    }
+
+    function viewFromHash() {
+      return location.hash === "#ornaments" ? "ornaments" : "masters";
     }
 
     document.getElementById("monograph-close").addEventListener("click", function (e) {
@@ -765,7 +896,13 @@
       if (e.key === "ArrowRight") stepArtist(1);
     });
 
-    render();
+    window.addEventListener("hashchange", function () {
+      setView(viewFromHash());
+    });
+
+    renderArtists();
+    renderOrnaments();
+    setView(viewFromHash());
   </script>
 </body>
 </html>
