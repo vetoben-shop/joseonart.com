@@ -11,16 +11,12 @@
     rel="stylesheet"
   />
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
       min-height: 100%;
-      background-color: #f9f7f2;
+      background-color: #f4efe4;
       color: #1c1a17;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -28,71 +24,161 @@
 
     body {
       background-image:
-        radial-gradient(rgba(120, 105, 85, 0.04) 1px, transparent 0),
-        radial-gradient(rgba(60, 50, 40, 0.03) 1px, transparent 0);
-      background-size: 32px 32px, 19px 19px;
-      background-position: 0 0, 10px 10px;
+        radial-gradient(rgba(120, 105, 85, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(60, 50, 40, 0.03) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 252, 244, 0.35), rgba(232, 222, 200, 0.18));
+      background-size: 28px 28px, 17px 17px, 100% 100%;
+      background-position: 0 0, 9px 9px, 0 0;
     }
 
-    #canvas {
-      position: relative;
+    #album {
       width: 100%;
-      max-width: 1600px;
+      max-width: 1480px;
       margin: 0 auto;
-      min-height: 3200px;
-      padding: 48px 20px 140px;
+      min-height: 0;
+      padding: 18px 12px 48px;
     }
 
-    .ink-wash {
-      position: absolute;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(28, 26, 23, 0.035) 0%, rgba(28, 26, 23, 0) 70%);
-      pointer-events: none;
-      z-index: 0;
+    .tier {
+      position: relative;
+      margin: 0 0 10px;
     }
 
-    .artist-entry {
-      position: absolute;
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-auto-flow: dense;
+      gap: 6px 5px;
+      align-items: start;
+    }
+
+    .card {
+      position: relative;
       z-index: 1;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      max-width: 320px;
-      cursor: default;
+      gap: 5px;
+      padding: 7px 7px 8px;
+      background: rgba(249, 245, 234, 0.72);
+      border: 1px solid rgba(42, 36, 28, 0.18);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset;
+      cursor: pointer;
       transform-origin: center center;
-      transition: transform 0.35s ease, opacity 0.35s ease;
+      transition: transform 0.28s ease, filter 0.28s ease, opacity 0.28s ease, box-shadow 0.28s ease;
+      filter: saturate(0.92);
     }
 
-    .artist-entry:hover {
-      transform: scale(1.06) rotate(0deg) !important;
-      z-index: 10;
+    .card:nth-child(3n) { margin-top: 10px; }
+    .card:nth-child(3n+1) { margin-top: 0; }
+    .card:nth-child(4n) { margin-top: 6px; }
+    .card:nth-child(5n) { margin-bottom: 4px; }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: rotate(0deg) scale(1.07) !important;
+      z-index: 8;
+      filter: none;
       opacity: 1 !important;
+      outline: none;
+      box-shadow: 0 10px 24px rgba(40, 32, 22, 0.16);
     }
 
-    .artist-head {
+    .frame {
+      position: relative;
+      padding: 6px;
+      background: #f7f1e4;
+      border: 1px solid #2a261f;
+      box-shadow: 0 0 0 1px rgba(247, 241, 228, 0.9) inset;
+    }
+
+    .frame img {
+      display: block;
+      width: 100%;
+      height: 132px;
+      object-fit: contain;
+      background: #e7decc;
+      filter: contrast(1.02) sepia(0.08);
+    }
+
+    .tier-1 .frame img { height: 148px; }
+    .tier-2 .frame img { height: 136px; }
+    .tier-3 .frame img { height: 124px; }
+    .tier-4 .frame img { height: 114px; }
+
+    .card.tall .frame img { height: 168px; }
+    .card.wide { grid-column: span 2; }
+    .card.wide .frame img { height: 128px; }
+
+    .fallback {
+      display: none;
+      width: 100%;
+      height: 132px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      background:
+        linear-gradient(135deg, rgba(92, 74, 52, 0.08), rgba(40, 34, 26, 0.16)),
+        repeating-linear-gradient(0deg, rgba(80, 64, 44, 0.04) 0 2px, transparent 2px 5px),
+        #e8dcc6;
+      color: #3d3428;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .tier-1 .fallback { height: 148px; }
+    .tier-2 .fallback { height: 136px; }
+    .tier-3 .fallback { height: 124px; }
+    .tier-4 .fallback { height: 114px; }
+    .card.tall .fallback { height: 168px; }
+    .card.wide .fallback { height: 128px; }
+
+    .card.is-fallback .frame img { display: none; }
+    .card.is-fallback .fallback { display: flex; }
+
+    .fallback-title {
+      font-family: "Gowun Batang", serif;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .fallback-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      border: 1.4px solid #9e2a2b;
+      color: #9e2a2b;
+      font-family: "Noto Serif KR", serif;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .meta {
       display: flex;
       align-items: baseline;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+      padding: 0 1px;
     }
 
-    .artist-name {
+    .name {
       font-family: "Nanum Brush Script", cursive;
       color: #151412;
-      line-height: 1.05;
-      letter-spacing: 0.02em;
+      line-height: 1;
+      letter-spacing: 0.01em;
     }
 
-    .artist-ho {
+    .ho {
       font-family: "Gowun Batang", serif;
       color: #5c5346;
-      font-weight: 400;
     }
 
-    .artist-hanja {
+    .hanja {
       font-family: "Noto Serif KR", serif;
-      color: rgba(28, 26, 23, 0.45);
-      font-size: 0.78em;
+      color: rgba(28, 26, 23, 0.42);
+      font-size: 11px;
     }
 
     .seal {
@@ -101,118 +187,167 @@
       color: #9e2a2b;
       font-family: "Noto Serif KR", serif;
       font-weight: 700;
-      font-size: 11px;
+      font-size: 10px;
       line-height: 1;
       padding: 2px 3px;
-      margin-left: 2px;
-      opacity: 0.82;
-      border-radius: 1px;
-      vertical-align: middle;
+      opacity: 0.86;
     }
 
-    .artist-works {
+    .work {
       font-family: "Gowun Batang", serif;
       color: #3f3a32;
-      line-height: 1.45;
-      letter-spacing: -0.01em;
+      font-size: 11px;
+      line-height: 1.35;
+      padding: 0 1px 1px;
     }
 
-    .vertical {
-      writing-mode: vertical-rl;
-      text-orientation: upright;
-      max-height: 290px;
-      gap: 6px;
-    }
+    .tier-1 .name { font-size: 30px; }
+    .tier-2 .name { font-size: 26px; }
+    .tier-3 .name { font-size: 23px; }
+    .tier-4 .name { font-size: 21px; }
+    .tier-1 .ho, .tier-2 .ho { font-size: 12px; }
+    .tier-3 .ho, .tier-4 .ho { font-size: 11px; }
 
-    .vertical .artist-head {
-      flex-direction: row;
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      display: none;
       align-items: center;
+      justify-content: center;
+      background: rgba(22, 18, 14, 0.78);
+      z-index: 40;
+      padding: 24px;
     }
 
-    .vertical .seal {
-      margin-left: 0;
-      margin-top: 4px;
+    .lightbox.open { display: flex; }
+
+    .lightbox-panel {
+      max-width: min(920px, 94vw);
+      max-height: 92vh;
+      background: #f6f0e4;
+      border: 1px solid #2a261f;
+      padding: 14px 14px 12px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
     }
 
-    @media (max-width: 768px) {
-      #canvas {
-        min-height: 0;
-        padding: 28px 16px 80px;
-        display: flex;
-        flex-direction: column;
-        gap: 28px;
-      }
+    .lightbox-panel img {
+      display: block;
+      max-width: 100%;
+      max-height: 76vh;
+      margin: 0 auto;
+      background: #e7decc;
+    }
 
-      .ink-wash {
-        display: none;
-      }
+    .lightbox-fallback {
+      display: none;
+      min-width: min(420px, 80vw);
+      min-height: 280px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      background:
+        linear-gradient(135deg, rgba(92, 74, 52, 0.08), rgba(40, 34, 26, 0.16)),
+        #e8dcc6;
+      color: #3d3428;
+    }
 
-      .tier-block {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 22px 14px;
-        position: relative;
-        z-index: 1;
-      }
+    .lightbox.is-fallback img { display: none; }
+    .lightbox.is-fallback .lightbox-fallback { display: flex; }
 
-      .artist-entry {
-        position: relative;
-        left: auto !important;
-        top: auto !important;
-        max-width: none;
-      }
+    .lightbox-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-family: "Gowun Batang", serif;
+      color: #2c271f;
+      font-size: 15px;
+    }
 
-      .artist-entry:hover {
-        transform: scale(1.04) rotate(0deg) !important;
-      }
+    @media (max-width: 1180px) {
+      .tier-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .card.wide { grid-column: span 2; }
+    }
+
+    @media (max-width: 760px) {
+      #album { padding: 12px 8px 36px; }
+      .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 5px; }
+      .card.wide { grid-column: span 2; }
+      .frame img, .fallback,
+      .tier-1 .frame img, .tier-2 .frame img, .tier-3 .frame img, .tier-4 .frame img,
+      .tier-1 .fallback, .tier-2 .fallback, .tier-3 .fallback, .tier-4 .fallback,
+      .card.tall .frame img, .card.tall .fallback { height: 118px; }
+      .card.wide .frame img, .card.wide .fallback { height: 132px; }
+      .tier-1 .name { font-size: 26px; }
+      .tier-2 .name { font-size: 23px; }
     }
   </style>
 </head>
 <body>
-  <main id="canvas" aria-label="조선의 예술가들"></main>
+  <main id="album" aria-label="조선의 예술가들"></main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-panel">
+      <img id="lightbox-image" alt="" />
+      <div class="lightbox-fallback" id="lightbox-fallback">
+        <div class="fallback-title" id="lightbox-fallback-title"></div>
+        <div class="fallback-seal" id="lightbox-fallback-seal"></div>
+      </div>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
 
   <script>
+    const commons = (file) =>
+      "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=500";
+    const commonsLarge = (file) =>
+      "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=960";
+
     const artists = [
-      { tier: 1, name: "김홍도", ho: "단원", hanja: "檀園", seal: "檀", works: "씨름 · 서당 · 무동 · 군선도 · 금강사군첩" },
-      { tier: 1, name: "신윤복", ho: "혜원", hanja: "蕙園", seal: "蕙", works: "미인도 · 단오풍정 · 월하정인 · 연소답청" },
-      { tier: 1, name: "정선", ho: "겸재", hanja: "謙齋", seal: "謙", works: "인왕제색도 · 금강전도 · 박연폭포" },
-      { tier: 1, name: "김정희", ho: "추사", hanja: "秋史", seal: "秋", works: "세한도 · 불이선란도 · 추사체" },
-      { tier: 1, name: "안견", ho: "현동자", hanja: "玄洞子", seal: "堅", works: "몽유도원도 · 사시팔경도" },
+      { tier: 1, name: "김홍도", ho: "단원", hanja: "檀園", seal: "檀", work: "씨름", works: "씨름 · 서당 · 무동 · 군선도 · 금강사군첩", file: "Danwon Ssireum.jpg" },
+      { tier: 1, name: "신윤복", ho: "혜원", hanja: "蕙園", seal: "蕙", work: "단오풍정", works: "미인도 · 단오풍정 · 월하정인 · 연소답청", file: "Hyewon-Dano.pungjeong.jpg" },
+      { tier: 1, name: "정선", ho: "겸재", hanja: "謙齋", seal: "謙", work: "인왕제색도", works: "인왕제색도 · 금강전도 · 박연폭포", file: "Inwangjesaekdo.jpg" },
+      { tier: 1, name: "김정희", ho: "추사", hanja: "秋史", seal: "秋", work: "세한도", works: "세한도 · 불이선란도 · 추사체", file: "Sehando.jpg" },
+      { tier: 1, name: "안견", ho: "현동자", hanja: "玄洞子", seal: "堅", work: "몽유도원도", works: "몽유도원도 · 사시팔경도", file: "Mongyudowondo.jpg" },
 
-      { tier: 2, name: "장승업", ho: "오원", hanja: "吾園", seal: "吾", works: "군마도 · 삼인문년도 · 홍백매도" },
-      { tier: 2, name: "신사임당", ho: "사임당", hanja: "師任堂", seal: "師", works: "초충도 · 묵포도도 · 자리도" },
-      { tier: 2, name: "심사정", ho: "현재", hanja: "玄齋", seal: "玄", works: "촉잔도권 · 하마선인도 · 강상야박도" },
-      { tier: 2, name: "김득신", ho: "긍재", hanja: "兢齋", seal: "兢", works: "파적도 · 야묘도추 · 강상회음" },
-      { tier: 2, name: "변상벽", ho: "화재", hanja: "和齋", seal: "和", works: "묘작도 · 국정추묘 · 계도" },
-      { tier: 2, name: "이인문", ho: "고송유수관도인", hanja: "古松", seal: "古", works: "강산무진도 · 누각산수도" },
-      { tier: 2, name: "강세황", ho: "표암", hanja: "豹菴", seal: "豹", works: "영통동구도 · 자화상 · 벽오청서도" },
+      { tier: 2, name: "장승업", ho: "오원", hanja: "吾園", seal: "吾", work: "쌍마인물도", works: "군마도 · 삼인문년도 · 홍백매도", file: "Owon-Ssangma.inmuldo-detail.jpg" },
+      { tier: 2, name: "신사임당", ho: "사임당", hanja: "師任堂", seal: "師", work: "초충도", works: "초충도 · 묵포도도 · 자리도", file: "Chochungdo 01.jpg" },
+      { tier: 2, name: "심사정", ho: "현재", hanja: "玄齋", seal: "玄", work: "밤섬도", works: "촉잔도권 · 하마선인도 · 강상야박도", file: "Bamseom by Shim sa-jeong.jpg" },
+      { tier: 2, name: "김득신", ho: "긍재", hanja: "兢齋", seal: "兢", work: "파적도", works: "파적도 · 야묘도추 · 강상회음", file: "Geungjae-Pajeokdo.jpg" },
+      { tier: 2, name: "변상벽", ho: "화재", hanja: "和齋", seal: "和", work: "묘작도", works: "묘작도 · 국정추묘 · 계도", file: "Korean art-Byeon Sangbyeok-Myojakdo-Painting of Cats and Sparrows-01.jpg" },
+      { tier: 2, name: "이인문", ho: "고송유수관도인", hanja: "古松", seal: "古", work: "강산무진도", works: "강산무진도 · 누각산수도", file: "Gangsanmujindo.jpg" },
+      { tier: 2, name: "강세황", ho: "표암", hanja: "豹菴", seal: "豹", work: "영통동구도", works: "영통동구도 · 자화상 · 벽오청서도", file: "Korea-Kang Sehwang-Yeongtong donggudo.jpg" },
 
-      { tier: 3, name: "윤두서", ho: "공재", hanja: "恭齋", seal: "恭", works: "자화상 · 백마도 · 채애도" },
-      { tier: 3, name: "조속", ho: "창강", hanja: "滄江", seal: "滄", works: "금궤도 · 노수서작도" },
-      { tier: 3, name: "이암", ho: "정중", hanja: "靜仲", seal: "靜", works: "화조구자도 · 모견도 · 송하모견도" },
-      { tier: 3, name: "이정", ho: "탄은", hanja: "灘隱", seal: "灘", works: "풍죽도 · 묵죽도 · 월죽도" },
-      { tier: 3, name: "김명국", ho: "연담", hanja: "蓮潭", seal: "蓮", works: "달마도 · 설중귀려도 · 수로도" },
-      { tier: 3, name: "허련", ho: "소치", hanja: "小癡", seal: "小", works: "선면산수도 · 목단도 · 묵매도" },
-      { tier: 3, name: "정수영", ho: "지우재", hanja: "之又齋", seal: "之", works: "한강임진강명승도권 · 해산첩" },
-      { tier: 3, name: "전기", ho: "고람", hanja: "古藍", seal: "古", works: "매화초옥도 · 계산포무도" },
-      { tier: 3, name: "조희룡", ho: "우봉", hanja: "又峰", seal: "又", works: "홍매대련 · 매화서옥도" },
-      { tier: 3, name: "최북", ho: "칠칠", hanja: "七七", seal: "七", works: "풍설야귀인도 · 공산무인도" },
+      { tier: 3, name: "윤두서", ho: "공재", hanja: "恭齋", seal: "恭", work: "자화상", works: "자화상 · 백마도 · 채애도", file: "Yun Du-seo.jpg" },
+      { tier: 3, name: "조속", ho: "창강", hanja: "滄江", seal: "滄", work: "노수서작도", works: "금궤도 · 노수서작도", file: "" },
+      { tier: 3, name: "이암", ho: "정중", hanja: "靜仲", seal: "靜", work: "모견도", works: "화조구자도 · 모견도 · 송하모견도", file: "Mogyeon.jpg" },
+      { tier: 3, name: "이정", ho: "탄은", hanja: "灘隱", seal: "灘", work: "풍죽도", works: "풍죽도 · 묵죽도 · 월죽도", file: "Bamboo in Wind, Yi Jeong.jpg" },
+      { tier: 3, name: "김명국", ho: "연담", hanja: "蓮潭", seal: "蓮", work: "달마도", works: "달마도 · 설중귀려도 · 수로도", file: "Dalmado.jpg" },
+      { tier: 3, name: "허련", ho: "소치", hanja: "小癡", seal: "小", work: "선면산수도", works: "선면산수도 · 목단도 · 묵매도", file: "" },
+      { tier: 3, name: "정수영", ho: "지우재", hanja: "之又齋", seal: "之", work: "해산첩", works: "한강임진강명승도권 · 해산첩", file: "" },
+      { tier: 3, name: "전기", ho: "고람", hanja: "古藍", seal: "古", work: "매화초옥도", works: "매화초옥도 · 계산포무도", file: "Plum blossom thatched house by Jeon gi.jpg" },
+      { tier: 3, name: "조희룡", ho: "우봉", hanja: "又峰", seal: "又", work: "매화서옥도", works: "홍매대련 · 매화서옥도", file: "Maehwaseo.jpg" },
+      { tier: 3, name: "최북", ho: "칠칠", hanja: "七七", seal: "七", work: "표훈사도", works: "풍설야귀인도 · 공산무인도", file: "Choi Buk, Pyohun Temple.jpg" },
 
-      { tier: 4, name: "이인상", ho: "능호관", hanja: "凌壺觀", seal: "凌", works: "설송도 · 송하수월도" },
-      { tier: 4, name: "김수철", ho: "북산", hanja: "北山", seal: "北", works: "송계한담도 · 춘경산수도" },
-      { tier: 4, name: "홍세섭", ho: "석창", hanja: "石窓", seal: "石", works: "유압도 · 야안도 · 웅계도" },
-      { tier: 4, name: "남계우", ho: "일호", hanja: "一濠", seal: "蝶", works: "군접도 · 화접도" },
-      { tier: 4, name: "장한종", ho: "옥산", hanja: "玉山", seal: "玉", works: "어해도 · 책가도" },
-      { tier: 4, name: "이형록", ho: "송석", hanja: "松石", seal: "松", works: "책가도 · 책거리" },
-      { tier: 4, name: "어몽룡", ho: "설곡", hanja: "雪谷", seal: "雪", works: "월매도 · 묵매도" },
-      { tier: 4, name: "황집중", ho: "영운", hanja: "影雲", seal: "影", works: "묵포도도" },
-      { tier: 4, name: "유숙", ho: "혜산", hanja: "蕙山", seal: "蕙", works: "대쾌도 · 화조도" },
-      { tier: 4, name: "이한철", ho: "희원", hanja: "希園", seal: "希", works: "추사영정 · 화조도" },
-      { tier: 4, name: "신위", ho: "자하", hanja: "紫霞", seal: "紫", works: "묵죽도 · 풍죽도" },
-      { tier: 4, name: "이징", ho: "허주", hanja: "虛舟", seal: "虛", works: "니금산수도 · 산수도" }
+      { tier: 4, name: "이인상", ho: "능호관", hanja: "凌壺觀", seal: "凌", work: "설송도", works: "설송도 · 송하수월도", file: "" },
+      { tier: 4, name: "김수철", ho: "북산", hanja: "北山", seal: "北", work: "송계한담도", works: "송계한담도 · 춘경산수도", file: "" },
+      { tier: 4, name: "홍세섭", ho: "석창", hanja: "石窓", seal: "石", work: "유압도", works: "유압도 · 야안도 · 웅계도", file: "" },
+      { tier: 4, name: "남계우", ho: "일호", hanja: "一濠", seal: "蝶", work: "화접도", works: "군접도 · 화접도", file: "Nam.Gyewoo-Hwajeopdo-Hoam.jpg" },
+      { tier: 4, name: "장한종", ho: "옥산", hanja: "玉山", seal: "玉", work: "어해도", works: "어해도 · 책가도", file: "" },
+      { tier: 4, name: "이형록", ho: "송석", hanja: "松石", seal: "松", work: "책거리", works: "책가도 · 책거리", file: "Chaekgeori, 1864-1872, Lee EungRok.jpg" },
+      { tier: 4, name: "어몽룡", ho: "설곡", hanja: "雪谷", seal: "雪", work: "월매도", works: "월매도 · 묵매도", file: "어몽룡 월매도.jpg" },
+      { tier: 4, name: "황집중", ho: "영운", hanja: "影雲", seal: "影", work: "묵포도도", works: "묵포도도", file: "" },
+      { tier: 4, name: "유숙", ho: "혜산", hanja: "蕙山", seal: "蕙", work: "대쾌도", works: "대쾌도 · 화조도", file: "Yu Suk, Daekwaedo.jpg" },
+      { tier: 4, name: "이한철", ho: "희원", hanja: "希園", seal: "希", work: "추사영정", works: "추사영정 · 화조도", file: "Kim Jeong-hui.jpg" },
+      { tier: 4, name: "신위", ho: "자하", hanja: "紫霞", seal: "紫", work: "묵죽도", works: "묵죽도 · 풍죽도", file: "Sin Wi, Bamboos (1840).jpg" },
+      { tier: 4, name: "이징", ho: "허주", hanja: "虛舟", seal: "虛", work: "니금산수도", works: "니금산수도 · 산수도", file: "" }
     ];
 
-    const canvas = document.getElementById("canvas");
+    const album = document.getElementById("album");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxFallbackTitle = document.getElementById("lightbox-fallback-title");
+    const lightboxFallbackSeal = document.getElementById("lightbox-fallback-seal");
     let seed = 1392;
 
     function rand() {
@@ -220,118 +355,132 @@
       return (seed - 1) / 2147483646;
     }
 
-    function isMobile() {
-      return window.innerWidth <= 768;
+    function markFallback(card) {
+      card.classList.add("is-fallback");
+    }
+
+    function openLightbox(artist, failed) {
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      lightboxCaption.textContent = artist.name + " · " + artist.work;
+      lightboxFallbackTitle.textContent = artist.work;
+      lightboxFallbackSeal.textContent = artist.seal;
+      if (failed || !artist.file) {
+        lightbox.classList.add("is-fallback");
+        lightboxImage.removeAttribute("src");
+        lightboxImage.alt = artist.work;
+        return;
+      }
+      lightbox.classList.remove("is-fallback");
+      lightboxImage.alt = artist.name + " " + artist.work;
+      lightboxImage.onerror = function () {
+        lightbox.classList.add("is-fallback");
+      };
+      lightboxImage.src = commonsLarge(artist.file);
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.classList.remove("is-fallback");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImage.removeAttribute("src");
     }
 
     function render() {
       seed = 1392;
-      canvas.innerHTML = "";
-      const mobile = isMobile();
-
-      if (!mobile) {
-        const washSpots = [
-          { top: "6%", left: "12%", size: 420 },
-          { top: "28%", left: "68%", size: 520 },
-          { top: "55%", left: "18%", size: 460 },
-          { top: "80%", left: "62%", size: 480 }
-        ];
-        washSpots.forEach((s) => {
-          const w = document.createElement("div");
-          w.className = "ink-wash";
-          w.style.top = s.top;
-          w.style.left = s.left;
-          w.style.width = s.size + "px";
-          w.style.height = s.size + "px";
-          canvas.appendChild(w);
-        });
-      }
-
-      const tierConfig = {
-        1: { yMin: 3, yMax: 20, nameSize: mobile ? 34 : 52, hoSize: mobile ? 13 : 16, workSize: mobile ? 12 : 14, opacity: 1 },
-        2: { yMin: 23, yMax: 46, nameSize: mobile ? 28 : 40, hoSize: mobile ? 12 : 14, workSize: mobile ? 11 : 13, opacity: 0.92 },
-        3: { yMin: 49, yMax: 73, nameSize: mobile ? 24 : 33, hoSize: mobile ? 11 : 13, workSize: mobile ? 10 : 12, opacity: 0.82 },
-        4: { yMin: 76, yMax: 95, nameSize: mobile ? 22 : 28, hoSize: mobile ? 11 : 12, workSize: mobile ? 10 : 11, opacity: 0.72 }
-      };
+      album.innerHTML = "";
 
       [1, 2, 3, 4].forEach((tier) => {
-        const group = artists.filter((a) => a.tier === tier);
-        const cfg = tierConfig[tier];
-        const cols = mobile ? 2 : 4;
-        const rows = Math.ceil(group.length / cols);
-        const block = mobile ? document.createElement("section") : canvas;
+        const section = document.createElement("section");
+        section.className = "tier tier-" + tier;
+        section.setAttribute("aria-label", "Tier " + tier);
 
-        if (mobile) {
-          block.className = "tier-block";
-          block.setAttribute("aria-label", "Tier " + tier);
-        }
+        const grid = document.createElement("div");
+        grid.className = "tier-grid";
 
-        group.forEach((artist, idx) => {
-          const el = document.createElement("article");
-          const vertical = !mobile && rand() > 0.74;
-          el.className = "artist-entry" + (vertical ? " vertical" : "");
-          el.style.opacity = String(cfg.opacity);
+        artists.filter((a) => a.tier === tier).forEach((artist, idx) => {
+          const card = document.createElement("article");
+          const tall = idx % 5 === 2;
+          const wide = (tier === 1 && idx === 4) || (tier === 2 && idx === 5) || (tier === 3 && idx === 8);
+          card.className = "card" + (tall ? " tall" : "") + (wide ? " wide" : "");
+          card.tabIndex = 0;
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-label", artist.name + " " + artist.work);
 
-          const rotate = (rand() - 0.5) * (mobile ? 5 : 9);
-          el.style.transform = "rotate(" + rotate.toFixed(2) + "deg)";
+          const rotate = (rand() - 0.5) * 5.4;
+          const shift = (rand() - 0.5) * 8;
+          card.style.transform = "rotate(" + rotate.toFixed(2) + "deg) translateY(" + shift.toFixed(1) + "px)";
+          card.style.opacity = String(tier === 1 ? 1 : tier === 2 ? 0.96 : tier === 3 ? 0.92 : 0.88);
 
-          if (!mobile) {
-            const col = idx % cols;
-            const row = Math.floor(idx / cols);
-            const xBase = ((col + 0.5) / cols) * 100;
-            const xJitter = (rand() - 0.5) * 10;
-            const left = Math.max(2, Math.min(74, xBase + xJitter - 8));
-            const ySpan = cfg.yMax - cfg.yMin;
-            const yBase = cfg.yMin + ((row + 0.45) / rows) * ySpan;
-            const yJitter = (rand() - 0.5) * (ySpan / rows) * 0.45;
-            const top = Math.max(cfg.yMin, Math.min(cfg.yMax - 1, yBase + yJitter));
-            el.style.left = left.toFixed(2) + "%";
-            el.style.top = top.toFixed(2) + "%";
+          const frame = document.createElement("div");
+          frame.className = "frame";
+
+          const img = document.createElement("img");
+          img.alt = artist.name + " " + artist.work;
+          img.loading = "lazy";
+          img.decoding = "async";
+
+          const fallback = document.createElement("div");
+          fallback.className = "fallback";
+          fallback.innerHTML =
+            '<div class="fallback-title">' + artist.work + "</div>" +
+            '<div class="fallback-seal">' + artist.seal + "</div>";
+
+          if (artist.file) {
+            img.src = commons(artist.file);
+            img.addEventListener("error", function () {
+              markFallback(card);
+            });
+          } else {
+            markFallback(card);
           }
 
-          el.innerHTML =
-            '<div class="artist-head">' +
-              '<span class="artist-name" style="font-size:' + cfg.nameSize + 'px">' + artist.name + "</span>" +
-              '<span class="artist-ho" style="font-size:' + cfg.hoSize + 'px">' + artist.ho + "</span>" +
-              '<span class="artist-hanja">' + artist.hanja + "</span>" +
-              '<span class="seal">' + artist.seal + "</span>" +
-            "</div>" +
-            '<div class="artist-works" style="font-size:' + cfg.workSize + 'px">' + artist.works + "</div>";
+          frame.appendChild(img);
+          frame.appendChild(fallback);
 
-          block.appendChild(el);
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          meta.innerHTML =
+            '<span class="name">' + artist.name + "</span>" +
+            '<span class="ho">' + artist.ho + "</span>" +
+            '<span class="hanja">' + artist.hanja + "</span>" +
+            '<span class="seal">' + artist.seal + "</span>";
+
+          const work = document.createElement("div");
+          work.className = "work";
+          work.textContent = artist.work;
+
+          card.appendChild(frame);
+          card.appendChild(meta);
+          card.appendChild(work);
+
+          const activate = function () {
+            openLightbox(artist, card.classList.contains("is-fallback"));
+          };
+          card.addEventListener("click", activate);
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              activate();
+            }
+          });
+
+          grid.appendChild(card);
         });
 
-        if (mobile) canvas.appendChild(block);
+        section.appendChild(grid);
+        album.appendChild(section);
       });
-
-      if (!mobile) {
-        const items = [...canvas.querySelectorAll(".artist-entry")];
-        for (let pass = 0; pass < 12; pass++) {
-          let moved = false;
-          for (let i = 0; i < items.length; i++) {
-            for (let j = i + 1; j < items.length; j++) {
-              const a = items[i].getBoundingClientRect();
-              const b = items[j].getBoundingClientRect();
-              const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-              const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-              if (overlapX <= 6 || overlapY <= 6) continue;
-              const target = items[j];
-              const top = parseFloat(target.style.top);
-              const left = parseFloat(target.style.left);
-              const shiftY = ((overlapY + 10) / canvas.offsetHeight) * 100;
-              const shiftX = overlapX > overlapY ? 0 : ((overlapX + 8) / canvas.offsetWidth) * 100 * (left > 40 ? -1 : 1);
-              target.style.top = Math.min(96, top + shiftY).toFixed(2) + "%";
-              target.style.left = Math.max(1, Math.min(74, left + shiftX)).toFixed(2) + "%";
-              moved = true;
-            }
-          }
-          if (!moved) break;
-        }
-      }
     }
 
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+
     render();
-    window.addEventListener("resize", render);
   </script>
 </body>
 </html>
