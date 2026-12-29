@@ -31,6 +31,8 @@
       background-position: 0 0, 9px 9px, 0 0;
     }
 
+    body.monograph-open { overflow: hidden; }
+
     #album {
       width: 100%;
       max-width: 1480px;
@@ -211,60 +213,233 @@
     .tier-1 .ho, .tier-2 .ho { font-size: 14px; }
     .tier-3 .ho, .tier-4 .ho { font-size: 13px; }
 
-    .lightbox {
+    .monograph {
       position: fixed;
       inset: 0;
+      z-index: 50;
       display: none;
+      background: rgba(28, 24, 18, 0.42);
+      opacity: 0;
+      transition: opacity 0.38s ease;
+    }
+
+    .monograph.open {
+      display: block;
+    }
+
+    .monograph.visible {
+      opacity: 1;
+    }
+
+    .monograph-sheet {
+      position: absolute;
+      inset: 10px;
+      overflow: auto;
+      border: 1px solid rgba(42, 36, 28, 0.22);
+      box-shadow: 0 18px 50px rgba(20, 16, 12, 0.28);
+      background-color: #f7f4ec;
+      background-image:
+        radial-gradient(rgba(120, 105, 85, 0.05) 1px, transparent 0),
+        radial-gradient(rgba(60, 50, 40, 0.035) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 252, 244, 0.55), rgba(232, 222, 200, 0.22));
+      background-size: 26px 26px, 15px 15px, 100% 100%;
+      transform: translateY(18px);
+      transition: transform 0.42s ease;
+    }
+
+    .monograph.visible .monograph-sheet {
+      transform: none;
+    }
+
+    .monograph-close {
+      position: sticky;
+      top: 14px;
+      float: right;
+      z-index: 3;
+      margin: 14px 18px 0 0;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(42, 36, 28, 0.28);
+      background: rgba(247, 244, 236, 0.92);
+      color: #2a261f;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .monograph-inner {
+      width: min(1080px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .monograph-kicker {
+      font-family: "EB Garamond", serif;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: #7a6d5c;
+      margin-bottom: 10px;
+    }
+
+    .monograph-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(42, 36, 28, 0.18);
+    }
+
+    .monograph-name {
+      font-family: "Pinyon Script", "Cormorant Garamond", cursive;
+      font-size: clamp(48px, 8vw, 84px);
+      line-height: 0.92;
+      font-weight: 400;
+      color: #171512;
+    }
+
+    .monograph-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .monograph-ho {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 24px;
+      color: #4d453b;
+    }
+
+    .monograph-hanja {
+      font-family: "Noto Serif KR", serif;
+      font-size: 22px;
+      color: rgba(28, 26, 23, 0.55);
+    }
+
+    .monograph-seal {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(22, 18, 14, 0.78);
-      z-index: 40;
-      padding: 24px;
+      min-width: 34px;
+      height: 34px;
+      border: 1.6px solid #9e2a2b;
+      color: #9e2a2b;
+      font-family: "Noto Serif KR", serif;
+      font-weight: 700;
+      font-size: 18px;
+      transform: rotate(-8deg);
     }
 
-    .lightbox.open { display: flex; }
+    .monograph-years {
+      margin-top: 10px;
+      font-family: "EB Garamond", serif;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      color: #3f3a32;
+    }
 
-    .lightbox-panel {
-      max-width: min(920px, 94vw);
-      max-height: 92vh;
-      background: #f6f0e4;
+    .monograph-visual {
+      margin: 28px 0 10px;
+      padding: 14px;
+      background: #f3ecdd;
       border: 1px solid #2a261f;
-      padding: 14px 14px 12px;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
     }
 
-    .lightbox-panel img {
+    .monograph-visual img {
       display: block;
-      max-width: 100%;
-      max-height: 76vh;
-      margin: 0 auto;
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
       background: #e7decc;
+      filter: contrast(1.03) sepia(0.06);
     }
 
-    .lightbox-fallback {
+    .monograph-fallback {
       display: none;
-      min-width: min(420px, 80vw);
-      min-height: 280px;
+      min-height: 320px;
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       background:
         linear-gradient(135deg, rgba(92, 74, 52, 0.08), rgba(40, 34, 26, 0.16)),
+        repeating-linear-gradient(0deg, rgba(80, 64, 44, 0.04) 0 2px, transparent 2px 5px),
         #e8dcc6;
       color: #3d3428;
+      text-align: center;
+      padding: 28px;
     }
 
-    .lightbox.is-fallback img { display: none; }
-    .lightbox.is-fallback .lightbox-fallback { display: flex; }
+    .monograph.is-fallback .monograph-visual img { display: none; }
+    .monograph.is-fallback .monograph-fallback { display: flex; }
 
-    .lightbox-caption {
-      margin-top: 10px;
-      text-align: center;
-      font-family: "Cormorant Garamond", "EB Garamond", serif;
+    .monograph-work {
+      margin-top: 16px;
+      font-family: "Cormorant Garamond", serif;
       font-style: italic;
-      color: #2c271f;
-      font-size: 18px;
+      font-size: 28px;
+      color: #221e19;
+    }
+
+    .monograph-collection {
+      margin-top: 6px;
+      font-family: "EB Garamond", serif;
+      font-size: 16px;
+      color: #5c5346;
+    }
+
+    .monograph-section {
+      margin-top: 28px;
+      padding-top: 8px;
+    }
+
+    .monograph-section h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8a2f2f;
+      margin-bottom: 10px;
+    }
+
+    .monograph-section p {
+      font-family: "EB Garamond", "Cormorant Garamond", serif;
+      font-size: 20px;
+      line-height: 1.7;
+      color: #2a261f;
+    }
+
+    .monograph-section.epitaph p {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 28px;
+      line-height: 1.4;
+      color: #1c1915;
+    }
+
+    .monograph-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 42px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(42, 36, 28, 0.18);
+    }
+
+    .monograph-nav button {
+      border: 1px solid rgba(42, 36, 28, 0.28);
+      background: rgba(247, 244, 236, 0.9);
+      color: #2a261f;
+      font-family: "EB Garamond", serif;
+      font-size: 17px;
+      padding: 10px 14px;
+      cursor: pointer;
     }
 
     @media (max-width: 1180px) {
@@ -283,76 +458,89 @@
       .card.wide .frame img, .card.wide .fallback { height: 132px; }
       .tier-1 .name { font-size: 24px; }
       .tier-2 .name { font-size: 22px; }
+      .monograph-sheet { inset: 0; border: 0; }
+      .monograph-inner { width: calc(100% - 24px); padding-top: 18px; }
+      .monograph-head { flex-direction: column; align-items: flex-start; }
+      .monograph-section p { font-size: 18px; }
+      .monograph-section.epitaph p { font-size: 24px; }
+      .monograph-nav { flex-direction: column; }
     }
   </style>
 </head>
 <body>
   <main id="album" aria-label="Joseon artists"></main>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Artwork viewer">
-    <div class="lightbox-panel">
-      <img id="lightbox-image" alt="" />
-      <div class="lightbox-fallback" id="lightbox-fallback">
-        <div class="fallback-title" id="lightbox-fallback-title"></div>
-        <div class="fallback-seal" id="lightbox-fallback-seal"></div>
-      </div>
-      <div class="lightbox-caption" id="lightbox-caption"></div>
+  <div class="monograph" id="monograph" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="monograph-name">
+    <div class="monograph-sheet" id="monograph-sheet">
+      <button class="monograph-close" id="monograph-close" type="button" aria-label="Close monograph">&times;</button>
+      <article class="monograph-inner">
+        <p class="monograph-kicker">Editorial Monograph</p>
+        <header class="monograph-head">
+          <div>
+            <h1 class="monograph-name" id="monograph-name"></h1>
+            <div class="monograph-identity">
+              <span class="monograph-ho" id="monograph-ho"></span>
+              <span class="monograph-hanja" id="monograph-hanja"></span>
+              <span class="monograph-seal" id="monograph-seal"></span>
+            </div>
+            <p class="monograph-years" id="monograph-years"></p>
+          </div>
+        </header>
+
+        <figure class="monograph-visual">
+          <img id="monograph-image" alt="" />
+          <div class="monograph-fallback" id="monograph-fallback">
+            <div class="fallback-title" id="monograph-fallback-title"></div>
+            <div class="fallback-seal" id="monograph-fallback-seal"></div>
+          </div>
+        </figure>
+        <p class="monograph-work" id="monograph-work"></p>
+        <p class="monograph-collection" id="monograph-collection"></p>
+
+        <section class="monograph-section epitaph">
+          <h2>One-Line Epitaph</h2>
+          <p id="monograph-epitaph"></p>
+        </section>
+        <section class="monograph-section">
+          <h2>The Origin &amp; Birth</h2>
+          <p id="monograph-origin"></p>
+        </section>
+        <section class="monograph-section">
+          <h2>The Masterpiece &amp; Secret</h2>
+          <p id="monograph-masterpiece"></p>
+        </section>
+        <section class="monograph-section">
+          <h2>Trials &amp; Final Chapter</h2>
+          <p id="monograph-trials"></p>
+        </section>
+        <section class="monograph-section">
+          <h2>Why Joseon Matters Today</h2>
+          <p id="monograph-legacy"></p>
+        </section>
+
+        <nav class="monograph-nav" aria-label="Artist navigation">
+          <button type="button" id="monograph-prev">&larr; Previous Artist</button>
+          <button type="button" id="monograph-next">Next Artist &rarr;</button>
+        </nav>
+      </article>
     </div>
   </div>
 
+  <script src="assets/data/artists.js"></script>
   <script>
     const commons = (file) =>
       "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=500";
     const commonsLarge = (file) =>
-      "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=960";
+      "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=1400";
 
-    const artists = [
-      { tier: 1, name: "Kim Hong-do", ho: "Danwon", hanja: "檀園", seal: "檀", work: "Ssireum (Wrestling)", file: "Danwon Ssireum.jpg" },
-      { tier: 1, name: "Shin Yun-bok", ho: "Hyewon", hanja: "蕙園", seal: "蕙", work: "Dano Festival", file: "Hyewon-Dano.pungjeong.jpg" },
-      { tier: 1, name: "Jeong Seon", ho: "Gyeomjae", hanja: "謙齋", seal: "謙", work: "Clearing After Rain at Mt. Inwang", file: "Inwangjesaekdo.jpg" },
-      { tier: 1, name: "Kim Jeong-hui", ho: "Chusa", hanja: "秋史", seal: "秋", work: "Sehando (Winter Scene)", file: "Sehando.jpg" },
-      { tier: 1, name: "An Gyeon", ho: "Hyeondongja", hanja: "玄洞子", seal: "堅", work: "Dream Journey to the Peach Blossom Land", file: "Mongyudowondo.jpg" },
-
-      { tier: 2, name: "Jang Seung-eop", ho: "Owon", hanja: "吾園", seal: "吾", work: "Two Horses and Figures", file: "Owon-Ssangma.inmuldo-detail.jpg" },
-      { tier: 2, name: "Shin Saimdang", ho: "Saimdang", hanja: "師任堂", seal: "師", work: "Insects and Plants", file: "Chochungdo 01.jpg" },
-      { tier: 2, name: "Sim Sa-jeong", ho: "Hyeonjae", hanja: "玄齋", seal: "玄", work: "Bamseom Island", file: "Bamseom by Shim sa-jeong.jpg" },
-      { tier: 2, name: "Kim Deuk-sin", ho: "Geungjae", hanja: "兢齋", seal: "兢", work: "Enjoying Leisure", file: "Geungjae-Pajeokdo.jpg" },
-      { tier: 2, name: "Byeon Sang-byeok", ho: "Hwajae", hanja: "和齋", seal: "和", work: "Cats and Sparrows", file: "Korean art-Byeon Sangbyeok-Myojakdo-Painting of Cats and Sparrows-01.jpg" },
-      { tier: 2, name: "Yi In-mun", ho: "Gosong", hanja: "古松", seal: "古", work: "Endless Rivers and Mountains", file: "Gangsanmujindo.jpg" },
-      { tier: 2, name: "Kang Se-hwang", ho: "Pyoam", hanja: "豹菴", seal: "豹", work: "Entrance to Yeongtong Valley", file: "Korea-Kang Sehwang-Yeongtong donggudo.jpg" },
-
-      { tier: 3, name: "Yun Du-seo", ho: "Gongjae", hanja: "恭齋", seal: "恭", work: "Self-portrait", file: "Yun Du-seo.jpg" },
-      { tier: 3, name: "Jo Sok", ho: "Changgang", hanja: "滄江", seal: "滄", work: "Magpies on an Old Tree", file: "" },
-      { tier: 3, name: "Yi Am", ho: "Jeongjung", hanja: "靜仲", seal: "靜", work: "Mother Dog and Puppies", file: "Mogyeon.jpg" },
-      { tier: 3, name: "Yi Jeong", ho: "Taneun", hanja: "灘隱", seal: "灘", work: "Bamboo in the Wind", file: "Bamboo in Wind, Yi Jeong.jpg" },
-      { tier: 3, name: "Kim Myeong-guk", ho: "Yeondam", hanja: "蓮潭", seal: "蓮", work: "Bodhidharma", file: "Dalmado.jpg" },
-      { tier: 3, name: "Heo Ryeon", ho: "Sochi", hanja: "小癡", seal: "小", work: "Fan Landscape", file: "" },
-      { tier: 3, name: "Jeong Su-yeong", ho: "Jiwoojae", hanja: "之又齋", seal: "之", work: "Album of Seas and Mountains", file: "" },
-      { tier: 3, name: "Jeon Gi", ho: "Goram", hanja: "古藍", seal: "古", work: "Plum Blossoms and Thatched Cottage", file: "Plum blossom thatched house by Jeon gi.jpg" },
-      { tier: 3, name: "Jo Hui-ryong", ho: "Ubong", hanja: "又峰", seal: "又", work: "Plum Blossoms and Study", file: "Maehwaseo.jpg" },
-      { tier: 3, name: "Choe Buk", ho: "Chilchil", hanja: "七七", seal: "七", work: "Pyohun Temple", file: "Choi Buk, Pyohun Temple.jpg" },
-
-      { tier: 4, name: "Yi In-sang", ho: "Neunghogwan", hanja: "凌壺觀", seal: "凌", work: "Pine Tree in Snow", file: "" },
-      { tier: 4, name: "Kim Su-cheol", ho: "Buksan", hanja: "北山", seal: "北", work: "Cold Stream among Pines", file: "" },
-      { tier: 4, name: "Hong Se-seop", ho: "Seokchang", hanja: "石窓", seal: "石", work: "Ducks at Play", file: "" },
-      { tier: 4, name: "Nam Gye-u", ho: "Ilho", hanja: "一濠", seal: "蝶", work: "Flowers and Butterflies", file: "Nam.Gyewoo-Hwajeopdo-Hoam.jpg" },
-      { tier: 4, name: "Jang Han-jong", ho: "Oksan", hanja: "玉山", seal: "玉", work: "Fish and Crabs", file: "" },
-      { tier: 4, name: "Yi Hyeong-rok", ho: "Songseok", hanja: "松石", seal: "松", work: "Chaekgeori (Books and Scholars' Accoutrements)", file: "Chaekgeori, 1864-1872, Lee EungRok.jpg" },
-      { tier: 4, name: "Eo Mong-ryong", ho: "Seolgok", hanja: "雪谷", seal: "雪", work: "Plum Blossoms under the Moon", file: "\uc5b4\ubabd\ub8e1 \uc6d4\ub9e4\ub3c4.jpg" },
-      { tier: 4, name: "Hwang Jip-jung", ho: "Yeongun", hanja: "影雲", seal: "影", work: "Ink Grapes", file: "" },
-      { tier: 4, name: "Yu Suk", ho: "Hyesan", hanja: "蕙山", seal: "蕙", work: "Great Delight", file: "Yu Suk, Daekwaedo.jpg" },
-      { tier: 4, name: "Yi Han-cheol", ho: "Huiwon", hanja: "希園", seal: "希", work: "Portrait of Chusa", file: "Kim Jeong-hui.jpg" },
-      { tier: 4, name: "Sin Wi", ho: "Jaha", hanja: "紫霞", seal: "紫", work: "Ink Bamboo", file: "Sin Wi, Bamboos (1840).jpg" },
-      { tier: 4, name: "Yi Jing", ho: "Heoju", hanja: "虛舟", seal: "虛", work: "Gold-pigment Landscape", file: "" }
-    ];
-
+    const artists = window.JOSEON_ARTISTS || [];
     const album = document.getElementById("album");
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImage = document.getElementById("lightbox-image");
-    const lightboxCaption = document.getElementById("lightbox-caption");
-    const lightboxFallbackTitle = document.getElementById("lightbox-fallback-title");
-    const lightboxFallbackSeal = document.getElementById("lightbox-fallback-seal");
+    const monograph = document.getElementById("monograph");
+    const sheet = document.getElementById("monograph-sheet");
+    const image = document.getElementById("monograph-image");
     let seed = 1392;
+    let currentIndex = 0;
+    let lastFocus = null;
 
     function rand() {
       seed = (seed * 16807) % 2147483647;
@@ -363,31 +551,66 @@
       card.classList.add("is-fallback");
     }
 
-    function openLightbox(artist, failed) {
-      lightbox.classList.add("open");
-      lightbox.setAttribute("aria-hidden", "false");
-      lightboxCaption.textContent = artist.name + " · " + artist.work;
-      lightboxFallbackTitle.textContent = artist.work;
-      lightboxFallbackSeal.textContent = artist.seal;
-      if (failed || !artist.file) {
-        lightbox.classList.add("is-fallback");
-        lightboxImage.removeAttribute("src");
-        lightboxImage.alt = artist.work;
-        return;
-      }
-      lightbox.classList.remove("is-fallback");
-      lightboxImage.alt = artist.name + ", " + artist.work;
-      lightboxImage.onerror = function () {
-        lightbox.classList.add("is-fallback");
+    function fillMonograph(artist) {
+      document.getElementById("monograph-name").textContent = artist.name;
+      document.getElementById("monograph-ho").textContent = artist.ho;
+      document.getElementById("monograph-hanja").textContent = artist.hanja;
+      document.getElementById("monograph-seal").textContent = artist.seal;
+      document.getElementById("monograph-years").textContent = artist.years + " · " + artist.era;
+      document.getElementById("monograph-work").textContent = artist.work;
+      document.getElementById("monograph-collection").textContent = artist.collection;
+      document.getElementById("monograph-epitaph").textContent = artist.epitaph;
+      document.getElementById("monograph-origin").textContent = artist.origin;
+      document.getElementById("monograph-masterpiece").textContent = artist.masterpiece;
+      document.getElementById("monograph-trials").textContent = artist.trials;
+      document.getElementById("monograph-legacy").textContent = artist.legacy;
+      document.getElementById("monograph-fallback-title").textContent = artist.work;
+      document.getElementById("monograph-fallback-seal").textContent = artist.seal;
+      image.alt = artist.name + ", " + artist.work;
+
+      monograph.classList.remove("is-fallback");
+      image.onerror = function () {
+        monograph.classList.add("is-fallback");
       };
-      lightboxImage.src = commonsLarge(artist.file);
+
+      if (!artist.file) {
+        monograph.classList.add("is-fallback");
+        image.removeAttribute("src");
+      } else {
+        image.src = commonsLarge(artist.file);
+      }
+
+      sheet.scrollTop = 0;
     }
 
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      lightbox.classList.remove("is-fallback");
-      lightbox.setAttribute("aria-hidden", "true");
-      lightboxImage.removeAttribute("src");
+    function openMonograph(index) {
+      currentIndex = index;
+      lastFocus = document.activeElement;
+      fillMonograph(artists[currentIndex]);
+      monograph.classList.add("open");
+      monograph.setAttribute("aria-hidden", "false");
+      document.body.classList.add("monograph-open");
+      requestAnimationFrame(function () {
+        monograph.classList.add("visible");
+      });
+      document.getElementById("monograph-close").focus();
+    }
+
+    function closeMonograph() {
+      monograph.classList.remove("visible");
+      monograph.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("monograph-open");
+      window.setTimeout(function () {
+        monograph.classList.remove("open");
+        monograph.classList.remove("is-fallback");
+        image.removeAttribute("src");
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }, 280);
+    }
+
+    function stepArtist(delta) {
+      currentIndex = (currentIndex + delta + artists.length) % artists.length;
+      fillMonograph(artists[currentIndex]);
     }
 
     function render() {
@@ -459,7 +682,7 @@
           card.appendChild(work);
 
           const activate = function () {
-            openLightbox(artist, card.classList.contains("is-fallback"));
+            openMonograph(artists.indexOf(artist));
           };
           card.addEventListener("click", activate);
           card.addEventListener("keydown", function (e) {
@@ -477,11 +700,29 @@
       });
     }
 
-    lightbox.addEventListener("click", function (e) {
-      if (e.target === lightbox) closeLightbox();
+    document.getElementById("monograph-close").addEventListener("click", function (e) {
+      e.stopPropagation();
+      closeMonograph();
+    });
+    document.getElementById("monograph-prev").addEventListener("click", function (e) {
+      e.stopPropagation();
+      stepArtist(-1);
+    });
+    document.getElementById("monograph-next").addEventListener("click", function (e) {
+      e.stopPropagation();
+      stepArtist(1);
+    });
+    monograph.addEventListener("click", function (e) {
+      if (e.target === monograph) closeMonograph();
+    });
+    sheet.addEventListener("click", function (e) {
+      if (e.target === sheet) closeMonograph();
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeLightbox();
+      if (!monograph.classList.contains("open")) return;
+      if (e.key === "Escape") closeMonograph();
+      if (e.key === "ArrowLeft") stepArtist(-1);
+      if (e.key === "ArrowRight") stepArtist(1);
     });
 
     render();
