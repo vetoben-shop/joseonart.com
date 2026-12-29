@@ -1,1 +1,337 @@
-<h1>JOSEON ART - Coming Soon</h1>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOSEON ART</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Brush+Script&family=Noto+Serif+KR:wght@300;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #f9f7f2;
+      color: #1c1a17;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image:
+        radial-gradient(rgba(120, 105, 85, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(60, 50, 40, 0.03) 1px, transparent 0);
+      background-size: 32px 32px, 19px 19px;
+      background-position: 0 0, 10px 10px;
+    }
+
+    #canvas {
+      position: relative;
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      min-height: 3200px;
+      padding: 48px 20px 140px;
+    }
+
+    .ink-wash {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(28, 26, 23, 0.035) 0%, rgba(28, 26, 23, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .artist-entry {
+      position: absolute;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 320px;
+      cursor: default;
+      transform-origin: center center;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .artist-entry:hover {
+      transform: scale(1.06) rotate(0deg) !important;
+      z-index: 10;
+      opacity: 1 !important;
+    }
+
+    .artist-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .artist-name {
+      font-family: "Nanum Brush Script", cursive;
+      color: #151412;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+    }
+
+    .artist-ho {
+      font-family: "Gowun Batang", serif;
+      color: #5c5346;
+      font-weight: 400;
+    }
+
+    .artist-hanja {
+      font-family: "Noto Serif KR", serif;
+      color: rgba(28, 26, 23, 0.45);
+      font-size: 0.78em;
+    }
+
+    .seal {
+      display: inline-block;
+      border: 1.2px solid #9e2a2b;
+      color: #9e2a2b;
+      font-family: "Noto Serif KR", serif;
+      font-weight: 700;
+      font-size: 11px;
+      line-height: 1;
+      padding: 2px 3px;
+      margin-left: 2px;
+      opacity: 0.82;
+      border-radius: 1px;
+      vertical-align: middle;
+    }
+
+    .artist-works {
+      font-family: "Gowun Batang", serif;
+      color: #3f3a32;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+    }
+
+    .vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      max-height: 290px;
+      gap: 6px;
+    }
+
+    .vertical .artist-head {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .vertical .seal {
+      margin-left: 0;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 768px) {
+      #canvas {
+        min-height: 0;
+        padding: 28px 16px 80px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .ink-wash {
+        display: none;
+      }
+
+      .tier-block {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px 14px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .artist-entry {
+        position: relative;
+        left: auto !important;
+        top: auto !important;
+        max-width: none;
+      }
+
+      .artist-entry:hover {
+        transform: scale(1.04) rotate(0deg) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="canvas" aria-label="조선의 예술가들"></main>
+
+  <script>
+    const artists = [
+      { tier: 1, name: "김홍도", ho: "단원", hanja: "檀園", seal: "檀", works: "씨름 · 서당 · 무동 · 군선도 · 금강사군첩" },
+      { tier: 1, name: "신윤복", ho: "혜원", hanja: "蕙園", seal: "蕙", works: "미인도 · 단오풍정 · 월하정인 · 연소답청" },
+      { tier: 1, name: "정선", ho: "겸재", hanja: "謙齋", seal: "謙", works: "인왕제색도 · 금강전도 · 박연폭포" },
+      { tier: 1, name: "김정희", ho: "추사", hanja: "秋史", seal: "秋", works: "세한도 · 불이선란도 · 추사체" },
+      { tier: 1, name: "안견", ho: "현동자", hanja: "玄洞子", seal: "堅", works: "몽유도원도 · 사시팔경도" },
+
+      { tier: 2, name: "장승업", ho: "오원", hanja: "吾園", seal: "吾", works: "군마도 · 삼인문년도 · 홍백매도" },
+      { tier: 2, name: "신사임당", ho: "사임당", hanja: "師任堂", seal: "師", works: "초충도 · 묵포도도 · 자리도" },
+      { tier: 2, name: "심사정", ho: "현재", hanja: "玄齋", seal: "玄", works: "촉잔도권 · 하마선인도 · 강상야박도" },
+      { tier: 2, name: "김득신", ho: "긍재", hanja: "兢齋", seal: "兢", works: "파적도 · 야묘도추 · 강상회음" },
+      { tier: 2, name: "변상벽", ho: "화재", hanja: "和齋", seal: "和", works: "묘작도 · 국정추묘 · 계도" },
+      { tier: 2, name: "이인문", ho: "고송유수관도인", hanja: "古松", seal: "古", works: "강산무진도 · 누각산수도" },
+      { tier: 2, name: "강세황", ho: "표암", hanja: "豹菴", seal: "豹", works: "영통동구도 · 자화상 · 벽오청서도" },
+
+      { tier: 3, name: "윤두서", ho: "공재", hanja: "恭齋", seal: "恭", works: "자화상 · 백마도 · 채애도" },
+      { tier: 3, name: "조속", ho: "창강", hanja: "滄江", seal: "滄", works: "금궤도 · 노수서작도" },
+      { tier: 3, name: "이암", ho: "정중", hanja: "靜仲", seal: "靜", works: "화조구자도 · 모견도 · 송하모견도" },
+      { tier: 3, name: "이정", ho: "탄은", hanja: "灘隱", seal: "灘", works: "풍죽도 · 묵죽도 · 월죽도" },
+      { tier: 3, name: "김명국", ho: "연담", hanja: "蓮潭", seal: "蓮", works: "달마도 · 설중귀려도 · 수로도" },
+      { tier: 3, name: "허련", ho: "소치", hanja: "小癡", seal: "小", works: "선면산수도 · 목단도 · 묵매도" },
+      { tier: 3, name: "정수영", ho: "지우재", hanja: "之又齋", seal: "之", works: "한강임진강명승도권 · 해산첩" },
+      { tier: 3, name: "전기", ho: "고람", hanja: "古藍", seal: "古", works: "매화초옥도 · 계산포무도" },
+      { tier: 3, name: "조희룡", ho: "우봉", hanja: "又峰", seal: "又", works: "홍매대련 · 매화서옥도" },
+      { tier: 3, name: "최북", ho: "칠칠", hanja: "七七", seal: "七", works: "풍설야귀인도 · 공산무인도" },
+
+      { tier: 4, name: "이인상", ho: "능호관", hanja: "凌壺觀", seal: "凌", works: "설송도 · 송하수월도" },
+      { tier: 4, name: "김수철", ho: "북산", hanja: "北山", seal: "北", works: "송계한담도 · 춘경산수도" },
+      { tier: 4, name: "홍세섭", ho: "석창", hanja: "石窓", seal: "石", works: "유압도 · 야안도 · 웅계도" },
+      { tier: 4, name: "남계우", ho: "일호", hanja: "一濠", seal: "蝶", works: "군접도 · 화접도" },
+      { tier: 4, name: "장한종", ho: "옥산", hanja: "玉山", seal: "玉", works: "어해도 · 책가도" },
+      { tier: 4, name: "이형록", ho: "송석", hanja: "松石", seal: "松", works: "책가도 · 책거리" },
+      { tier: 4, name: "어몽룡", ho: "설곡", hanja: "雪谷", seal: "雪", works: "월매도 · 묵매도" },
+      { tier: 4, name: "황집중", ho: "영운", hanja: "影雲", seal: "影", works: "묵포도도" },
+      { tier: 4, name: "유숙", ho: "혜산", hanja: "蕙山", seal: "蕙", works: "대쾌도 · 화조도" },
+      { tier: 4, name: "이한철", ho: "희원", hanja: "希園", seal: "希", works: "추사영정 · 화조도" },
+      { tier: 4, name: "신위", ho: "자하", hanja: "紫霞", seal: "紫", works: "묵죽도 · 풍죽도" },
+      { tier: 4, name: "이징", ho: "허주", hanja: "虛舟", seal: "虛", works: "니금산수도 · 산수도" }
+    ];
+
+    const canvas = document.getElementById("canvas");
+    let seed = 1392;
+
+    function rand() {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    }
+
+    function isMobile() {
+      return window.innerWidth <= 768;
+    }
+
+    function render() {
+      seed = 1392;
+      canvas.innerHTML = "";
+      const mobile = isMobile();
+
+      if (!mobile) {
+        const washSpots = [
+          { top: "6%", left: "12%", size: 420 },
+          { top: "28%", left: "68%", size: 520 },
+          { top: "55%", left: "18%", size: 460 },
+          { top: "80%", left: "62%", size: 480 }
+        ];
+        washSpots.forEach((s) => {
+          const w = document.createElement("div");
+          w.className = "ink-wash";
+          w.style.top = s.top;
+          w.style.left = s.left;
+          w.style.width = s.size + "px";
+          w.style.height = s.size + "px";
+          canvas.appendChild(w);
+        });
+      }
+
+      const tierConfig = {
+        1: { yMin: 3, yMax: 20, nameSize: mobile ? 34 : 52, hoSize: mobile ? 13 : 16, workSize: mobile ? 12 : 14, opacity: 1 },
+        2: { yMin: 23, yMax: 46, nameSize: mobile ? 28 : 40, hoSize: mobile ? 12 : 14, workSize: mobile ? 11 : 13, opacity: 0.92 },
+        3: { yMin: 49, yMax: 73, nameSize: mobile ? 24 : 33, hoSize: mobile ? 11 : 13, workSize: mobile ? 10 : 12, opacity: 0.82 },
+        4: { yMin: 76, yMax: 95, nameSize: mobile ? 22 : 28, hoSize: mobile ? 11 : 12, workSize: mobile ? 10 : 11, opacity: 0.72 }
+      };
+
+      [1, 2, 3, 4].forEach((tier) => {
+        const group = artists.filter((a) => a.tier === tier);
+        const cfg = tierConfig[tier];
+        const cols = mobile ? 2 : 4;
+        const rows = Math.ceil(group.length / cols);
+        const block = mobile ? document.createElement("section") : canvas;
+
+        if (mobile) {
+          block.className = "tier-block";
+          block.setAttribute("aria-label", "Tier " + tier);
+        }
+
+        group.forEach((artist, idx) => {
+          const el = document.createElement("article");
+          const vertical = !mobile && rand() > 0.74;
+          el.className = "artist-entry" + (vertical ? " vertical" : "");
+          el.style.opacity = String(cfg.opacity);
+
+          const rotate = (rand() - 0.5) * (mobile ? 5 : 9);
+          el.style.transform = "rotate(" + rotate.toFixed(2) + "deg)";
+
+          if (!mobile) {
+            const col = idx % cols;
+            const row = Math.floor(idx / cols);
+            const xBase = ((col + 0.5) / cols) * 100;
+            const xJitter = (rand() - 0.5) * 10;
+            const left = Math.max(2, Math.min(74, xBase + xJitter - 8));
+            const ySpan = cfg.yMax - cfg.yMin;
+            const yBase = cfg.yMin + ((row + 0.45) / rows) * ySpan;
+            const yJitter = (rand() - 0.5) * (ySpan / rows) * 0.45;
+            const top = Math.max(cfg.yMin, Math.min(cfg.yMax - 1, yBase + yJitter));
+            el.style.left = left.toFixed(2) + "%";
+            el.style.top = top.toFixed(2) + "%";
+          }
+
+          el.innerHTML =
+            '<div class="artist-head">' +
+              '<span class="artist-name" style="font-size:' + cfg.nameSize + 'px">' + artist.name + "</span>" +
+              '<span class="artist-ho" style="font-size:' + cfg.hoSize + 'px">' + artist.ho + "</span>" +
+              '<span class="artist-hanja">' + artist.hanja + "</span>" +
+              '<span class="seal">' + artist.seal + "</span>" +
+            "</div>" +
+            '<div class="artist-works" style="font-size:' + cfg.workSize + 'px">' + artist.works + "</div>";
+
+          block.appendChild(el);
+        });
+
+        if (mobile) canvas.appendChild(block);
+      });
+
+      if (!mobile) {
+        const items = [...canvas.querySelectorAll(".artist-entry")];
+        for (let pass = 0; pass < 12; pass++) {
+          let moved = false;
+          for (let i = 0; i < items.length; i++) {
+            for (let j = i + 1; j < items.length; j++) {
+              const a = items[i].getBoundingClientRect();
+              const b = items[j].getBoundingClientRect();
+              const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+              const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+              if (overlapX <= 6 || overlapY <= 6) continue;
+              const target = items[j];
+              const top = parseFloat(target.style.top);
+              const left = parseFloat(target.style.left);
+              const shiftY = ((overlapY + 10) / canvas.offsetHeight) * 100;
+              const shiftX = overlapX > overlapY ? 0 : ((overlapX + 8) / canvas.offsetWidth) * 100 * (left > 40 ? -1 : 1);
+              target.style.top = Math.min(96, top + shiftY).toFixed(2) + "%";
+              target.style.left = Math.max(1, Math.min(74, left + shiftX)).toFixed(2) + "%";
+              moved = true;
+            }
+          }
+          if (!moved) break;
+        }
+      }
+    }
+
+    render();
+    window.addEventListener("resize", render);
+  </script>
+</body>
+</html>
