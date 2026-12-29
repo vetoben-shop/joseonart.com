@@ -208,6 +208,17 @@
       object-fit: contain;
       padding: 12px;
       background: #f3efe6;
+      transition: transform 0.45s ease, filter 0.45s ease;
+    }
+
+    #view-ornaments .frame img {
+      filter: contrast(1.06) saturate(1.12);
+    }
+
+    #view-ornaments .card:hover .frame img,
+    #view-ornaments .card:focus-visible .frame img {
+      transform: scale(1.04);
+      filter: contrast(1.1) saturate(1.18);
     }
 
     .fallback {
@@ -222,6 +233,30 @@
       color: #3d3428;
       text-align: center;
       padding: 16px;
+    }
+
+    #view-ornaments .fallback,
+    .monograph.ornament-mode .monograph-fallback {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255, 248, 230, 0.55), transparent 42%),
+        linear-gradient(145deg, var(--fallback-a, #9e2a2b), var(--fallback-b, #c4a15a) 48%, var(--fallback-c, #3d7a62)),
+        repeating-linear-gradient(0deg, rgba(255, 248, 236, 0.08) 0 2px, transparent 2px 6px),
+        #f3efe6;
+      color: #fff8ec;
+    }
+
+    #view-ornaments .fallback-title,
+    .monograph.ornament-mode .monograph-fallback .fallback-title {
+      color: #fff8ec;
+      text-shadow: 0 1px 8px rgba(40, 24, 16, 0.35);
+    }
+
+    #view-ornaments .fallback-seal,
+    .monograph.ornament-mode .monograph-fallback .fallback-seal {
+      border-color: #9e2a2b;
+      background: rgba(158, 42, 43, 0.92);
+      color: #fff4e8;
+      box-shadow: 0 4px 12px rgba(80, 20, 20, 0.25);
     }
 
     .card.is-fallback .frame img { display: none; }
@@ -462,6 +497,69 @@
       filter: contrast(1.03) sepia(0.06);
     }
 
+    .monograph.ornament-mode .monograph-inner {
+      width: min(1180px, calc(100% - 36px));
+    }
+
+    .monograph.ornament-mode .monograph-visual {
+      background: #f3efe6;
+      padding: 18px;
+    }
+
+    .monograph.ornament-mode .monograph-visual img {
+      max-height: 78vh;
+      background: #f3efe6;
+      filter: contrast(1.08) saturate(1.14);
+    }
+
+    .ornament-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px 0;
+      max-width: 1440px;
+      margin: 0 auto 8px;
+      padding: 0 24px 10px;
+      font-family: "Cormorant Garamond", "EB Garamond", serif;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      color: #5c5346;
+    }
+
+    .ornament-filters button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      padding: 2px 0 6px;
+      position: relative;
+    }
+
+    .ornament-filters button.active {
+      color: #151412;
+    }
+
+    .ornament-filters button.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 4px;
+      height: 4px;
+      margin-left: -2px;
+      border-radius: 50%;
+      background: #9e2a2b;
+    }
+
+    .ornament-filters .dot-sep {
+      opacity: 0.55;
+      padding: 0 10px;
+      letter-spacing: 0;
+    }
+
     .monograph-fallback {
       display: none;
       min-height: 320px;
@@ -566,6 +664,8 @@
       .monograph-section p { font-size: 18px; }
       .monograph-section.epitaph p { font-size: 24px; }
       .monograph-nav { flex-direction: column; }
+      .ornament-filters { padding: 0 16px 8px; font-size: 13px; letter-spacing: 0.08em; }
+      .ornament-filters .dot-sep { padding: 0 7px; }
     }
   </style>
 </head>
@@ -591,14 +691,27 @@
 
   <div class="view" id="view-ornaments">
     <header class="masthead">
-      <h1>Royal Ornaments of Joseon</h1>
-      <p class="masthead-sub">Jade, Gold, Cloisonné &amp; the Poetics of Adornment · 1392–1897</p>
+      <h1>Royal Ornaments &amp; Courtly Life</h1>
+      <p class="masthead-sub">The Complete Archive of Joseon Adornment, Attire, Beauty &amp; Noble Living · 1392–1897</p>
       <div class="masthead-mark" aria-hidden="true">
         <span></span>
         <div class="masthead-seal">寶</div>
         <span></span>
       </div>
     </header>
+    <nav class="ornament-filters" id="ornament-filters" aria-label="Ornament categories">
+      <button type="button" class="active" data-filter="All">All</button>
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <button type="button" data-filter="Jewelry">Jewelry</button>
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <button type="button" data-filter="Headwear">Headwear</button>
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <button type="button" data-filter="Hanbok &amp; Shoes">Hanbok &amp; Shoes</button>
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <button type="button" data-filter="Cosmetics &amp; Scent">Cosmetics &amp; Scent</button>
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <button type="button" data-filter="Living &amp; Leisure">Living &amp; Leisure</button>
+    </nav>
     <main id="ornaments" class="album-grid" aria-label="Joseon ornaments"></main>
   </div>
 
@@ -661,10 +774,19 @@
   <script src="assets/data/artists.js"></script>
   <script src="assets/data/ornaments.js"></script>
   <script>
-    const commons = (file) =>
-      "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=800";
-    const commonsLarge = (file) =>
-      "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=1400";
+    const commons = (file, width) =>
+      "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=" + (width || 800);
+    const commonsLarge = (file, width) =>
+      "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=" + (width || 1400);
+    const fallbackPalette = {
+      red: ["#9e2a2b", "#c45c4a", "#7a1f28"],
+      jade: ["#2f6b58", "#7aa88a", "#c4a15a"],
+      gold: ["#8a6230", "#c4a15a", "#9e2a2b"],
+      celadon: ["#5d7f78", "#9bb7ae", "#d8c7a2"],
+      purple: ["#6b3a6b", "#9a5d7a", "#c4a15a"],
+      amber: ["#b06a24", "#d4a054", "#9e2a2b"],
+      coral: ["#c45c4a", "#e0a090", "#9e2a2b"]
+    };
 
     const artists = window.JOSEON_ARTISTS || [];
     const ornaments = window.JOSEON_ORNAMENTS || [];
@@ -677,9 +799,18 @@
     let lastFocus = null;
     let currentView = "masters";
     let currentItems = artists;
+    let ornamentFilter = "All";
+    let filteredOrnaments = ornaments.slice();
 
     function markFallback(card) {
       card.classList.add("is-fallback");
+    }
+
+    function applyFallbackPalette(node, item) {
+      const palette = fallbackPalette[item.accent] || fallbackPalette.gold;
+      node.style.setProperty("--fallback-a", palette[0]);
+      node.style.setProperty("--fallback-b", palette[1]);
+      node.style.setProperty("--fallback-c", palette[2]);
     }
 
     function fillMonograph(artist) {
@@ -692,19 +823,22 @@
       document.getElementById("monograph-work").textContent = artist.work;
       document.getElementById("monograph-collection").textContent = artist.collection;
       document.getElementById("monograph-epitaph").textContent = artist.epitaph;
-      document.getElementById("monograph-origin").textContent = artist.origin;
-      document.getElementById("monograph-masterpiece").textContent = artist.masterpiece;
-      document.getElementById("monograph-trials").textContent = artist.trials;
+      document.getElementById("monograph-origin").textContent = ornamentMode ? artist.who : artist.origin;
+      document.getElementById("monograph-masterpiece").textContent = ornamentMode ? artist.craft : artist.masterpiece;
+      document.getElementById("monograph-trials").textContent = ornamentMode ? artist.symbolism : artist.trials;
       document.getElementById("monograph-legacy").textContent = artist.legacy;
       document.getElementById("monograph-fallback-title").textContent = artist.work;
       document.getElementById("monograph-fallback-seal").textContent = artist.seal;
-      document.getElementById("monograph-kicker").textContent = ornamentMode ? "Ornament Study" : "Editorial Monograph";
-      document.getElementById("section-origin-title").textContent = ornamentMode ? "Materials & Symbolism" : "The Origin & Birth";
-      document.getElementById("section-masterpiece-title").textContent = ornamentMode ? "Court & Women's Lives" : "The Masterpiece & Secret";
-      document.getElementById("section-trials-title").textContent = ornamentMode ? "Craft & Making" : "Trials & Final Chapter";
+      document.getElementById("monograph-kicker").textContent = ornamentMode ? "Courtly Archive" : "Editorial Monograph";
+      document.getElementById("section-origin-title").textContent = ornamentMode ? "Who Used It" : "The Origin & Birth";
+      document.getElementById("section-masterpiece-title").textContent = ornamentMode ? "Craftsmanship & Materials" : "The Masterpiece & Secret";
+      document.getElementById("section-trials-title").textContent = ornamentMode ? "Hidden Symbolism" : "Trials & Final Chapter";
+      document.querySelector("#monograph .monograph-section:last-of-type h2").textContent = ornamentMode ? "Legacy Today" : "Why Joseon Matters Today";
       document.getElementById("monograph-prev").innerHTML = ornamentMode ? "&larr; Previous Ornament" : "&larr; Previous Artist";
       document.getElementById("monograph-next").innerHTML = ornamentMode ? "Next Ornament &rarr;" : "Next Artist &rarr;";
       image.alt = artist.name + ", " + artist.work;
+      monograph.classList.toggle("ornament-mode", ornamentMode);
+      applyFallbackPalette(document.getElementById("monograph-fallback"), artist);
 
       monograph.classList.remove("is-fallback");
       image.onerror = function () {
@@ -715,7 +849,7 @@
         monograph.classList.add("is-fallback");
         image.removeAttribute("src");
       } else {
-        image.src = commonsLarge(artist.file);
+        image.src = commonsLarge(artist.file, ornamentMode ? 1600 : 1400);
       }
 
       sheet.scrollTop = 0;
@@ -771,9 +905,10 @@
       fallback.innerHTML =
         '<div class="fallback-title">' + item.work + "</div>" +
         '<div class="fallback-seal">' + item.seal + "</div>";
+      applyFallbackPalette(fallback, item);
 
       if (item.file) {
-        img.src = commons(item.file);
+        img.src = commons(item.file, currentView === "ornaments" || item.category ? 1200 : 800);
         img.addEventListener("error", function () {
           markFallback(card);
         });
@@ -836,14 +971,17 @@
 
     function renderOrnaments() {
       ornamentAlbum.innerHTML = "";
+      filteredOrnaments = ornamentFilter === "All"
+        ? ornaments.slice()
+        : ornaments.filter(function (item) { return item.category === ornamentFilter; });
       const section = document.createElement("section");
       section.className = "tier";
       section.setAttribute("aria-label", "Joseon ornaments");
       const grid = document.createElement("div");
       grid.className = "tier-grid";
-      ornaments.forEach((item, index) => {
+      filteredOrnaments.forEach((item, index) => {
         grid.appendChild(makeCard(item, index, function (i) {
-          currentItems = ornaments;
+          currentItems = filteredOrnaments;
           currentView = "ornaments";
           openMonograph(i);
         }));
@@ -854,7 +992,7 @@
 
     function setView(view) {
       currentView = view === "ornaments" ? "ornaments" : "masters";
-      currentItems = currentView === "ornaments" ? ornaments : artists;
+      currentItems = currentView === "ornaments" ? filteredOrnaments : artists;
       const mastersView = document.getElementById("view-masters");
       const ornamentsView = document.getElementById("view-ornaments");
       mastersView.classList.toggle("active", currentView === "masters");
@@ -898,6 +1036,17 @@
 
     window.addEventListener("hashchange", function () {
       setView(viewFromHash());
+    });
+
+    document.getElementById("ornament-filters").addEventListener("click", function (e) {
+      const button = e.target.closest("button[data-filter]");
+      if (!button) return;
+      ornamentFilter = button.getAttribute("data-filter");
+      document.querySelectorAll("#ornament-filters button").forEach(function (btn) {
+        btn.classList.toggle("active", btn === button);
+      });
+      renderOrnaments();
+      currentItems = filteredOrnaments;
     });
 
     renderArtists();
