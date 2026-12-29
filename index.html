@@ -33,12 +33,69 @@
 
     body.monograph-open { overflow: hidden; }
 
+    .masthead {
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 56px 24px 28px;
+      text-align: center;
+    }
+
+    .masthead h1 {
+      font-family: "Cormorant Garamond", "EB Garamond", serif;
+      font-weight: 500;
+      font-size: clamp(40px, 6.4vw, 72px);
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      color: #151412;
+    }
+
+    .masthead-sub {
+      margin-top: 14px;
+      font-family: "EB Garamond", "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: clamp(13px, 1.6vw, 16px);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #5c5346;
+    }
+
+    .masthead-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 22px auto 0;
+      max-width: 280px;
+    }
+
+    .masthead-mark span {
+      flex: 1;
+      height: 1px;
+      background: rgba(21, 20, 18, 0.38);
+    }
+
+    .masthead-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border: 1.3px solid #9e2a2b;
+      color: #9e2a2b;
+      font-family: "Noto Serif KR", serif;
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1;
+      transform: rotate(-8deg);
+    }
+
     #album {
       width: 100%;
       max-width: 1480px;
       margin: 0 auto;
       min-height: 0;
-      padding: 18px 12px 48px;
+      padding: 8px 12px 48px;
     }
 
     .tier {
@@ -448,7 +505,11 @@
     }
 
     @media (max-width: 760px) {
-      #album { padding: 12px 8px 36px; }
+      .masthead { padding: 36px 16px 18px; }
+      .masthead h1 { letter-spacing: 0.02em; }
+      .masthead-sub { letter-spacing: 0.16em; }
+      .masthead-mark { margin-top: 16px; max-width: 200px; }
+      #album { padding: 6px 8px 36px; }
       .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 5px; }
       .card.wide { grid-column: span 2; }
       .frame img, .fallback,
@@ -468,6 +529,15 @@
   </style>
 </head>
 <body>
+  <header class="masthead">
+    <h1>34 Masters of Joseon</h1>
+    <p class="masthead-sub">Timeless Spirits of Korean Art · 1392–1897</p>
+    <div class="masthead-mark" aria-hidden="true">
+      <span></span>
+      <div class="masthead-seal">朝</div>
+      <span></span>
+    </div>
+  </header>
   <main id="album" aria-label="Joseon artists"></main>
 
   <div class="monograph" id="monograph" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="monograph-name">
