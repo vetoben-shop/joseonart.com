@@ -154,7 +154,8 @@
     #ornaments,
     #vanity,
     #table,
-    #cuisine {
+    #cuisine,
+    #sound {
       width: 100%;
       max-width: 1440px;
       margin: 0 auto;
@@ -220,7 +221,8 @@
 
     #view-ornaments .frame img,
     #view-table .frame img,
-    #view-vanity .frame img {
+    #view-vanity .frame img,
+    #view-sound .frame img {
       filter: contrast(1.06) saturate(1.12);
     }
 
@@ -233,7 +235,9 @@
     #view-table .card:hover .frame img,
     #view-table .card:focus-visible .frame img,
     #view-vanity .card:hover .frame img,
-    #view-vanity .card:focus-visible .frame img {
+    #view-vanity .card:focus-visible .frame img,
+    #view-sound .card:hover .frame img,
+    #view-sound .card:focus-visible .frame img {
       transform: scale(1.04);
       filter: contrast(1.1) saturate(1.18);
     }
@@ -265,7 +269,9 @@
     #view-cuisine .fallback,
     .monograph.cuisine-mode .monograph-fallback,
     #view-vanity .fallback,
-    .monograph.vanity-mode .monograph-fallback {
+    .monograph.vanity-mode .monograph-fallback,
+    #view-sound .fallback,
+    .monograph.sound-mode .monograph-fallback {
       background:
         radial-gradient(circle at 50% 38%, rgba(255, 248, 230, 0.55), transparent 42%),
         linear-gradient(145deg, var(--fallback-a, #9e2a2b), var(--fallback-b, #c4a15a) 48%, var(--fallback-c, #3d7a62)),
@@ -281,7 +287,9 @@
     #view-cuisine .fallback-title,
     .monograph.cuisine-mode .monograph-fallback .fallback-title,
     #view-vanity .fallback-title,
-    .monograph.vanity-mode .monograph-fallback .fallback-title {
+    .monograph.vanity-mode .monograph-fallback .fallback-title,
+    #view-sound .fallback-title,
+    .monograph.sound-mode .monograph-fallback .fallback-title {
       color: #fff8ec;
       text-shadow: 0 1px 8px rgba(40, 24, 16, 0.35);
     }
@@ -293,7 +301,9 @@
     #view-cuisine .fallback-seal,
     .monograph.cuisine-mode .monograph-fallback .fallback-seal,
     #view-vanity .fallback-seal,
-    .monograph.vanity-mode .monograph-fallback .fallback-seal {
+    .monograph.vanity-mode .monograph-fallback .fallback-seal,
+    #view-sound .fallback-seal,
+    .monograph.sound-mode .monograph-fallback .fallback-seal {
       border-color: #9e2a2b;
       background: rgba(158, 42, 43, 0.92);
       color: #fff4e8;
@@ -306,7 +316,9 @@
     #view-cuisine .fallback.fallback-light,
     .monograph.cuisine-mode .monograph-fallback.fallback-light,
     #view-vanity .fallback.fallback-light,
-    .monograph.vanity-mode .monograph-fallback.fallback-light {
+    .monograph.vanity-mode .monograph-fallback.fallback-light,
+    #view-sound .fallback.fallback-light,
+    .monograph.sound-mode .monograph-fallback.fallback-light {
       color: #3d3428;
     }
 
@@ -315,7 +327,9 @@
     #view-cuisine .fallback.fallback-light .fallback-title,
     .monograph.cuisine-mode .monograph-fallback.fallback-light .fallback-title,
     #view-vanity .fallback.fallback-light .fallback-title,
-    .monograph.vanity-mode .monograph-fallback.fallback-light .fallback-title {
+    .monograph.vanity-mode .monograph-fallback.fallback-light .fallback-title,
+    #view-sound .fallback.fallback-light .fallback-title,
+    .monograph.sound-mode .monograph-fallback.fallback-light .fallback-title {
       color: #3d3428;
       text-shadow: none;
     }
@@ -561,21 +575,24 @@
     .monograph.ornament-mode .monograph-inner,
     .monograph.table-mode .monograph-inner,
     .monograph.cuisine-mode .monograph-inner,
-    .monograph.vanity-mode .monograph-inner {
+    .monograph.vanity-mode .monograph-inner,
+    .monograph.sound-mode .monograph-inner {
       width: min(1180px, calc(100% - 36px));
     }
 
     .monograph.ornament-mode .monograph-visual,
     .monograph.table-mode .monograph-visual,
     .monograph.cuisine-mode .monograph-visual,
-    .monograph.vanity-mode .monograph-visual {
+    .monograph.vanity-mode .monograph-visual,
+    .monograph.sound-mode .monograph-visual {
       background: #f3efe6;
       padding: 18px;
     }
 
     .monograph.ornament-mode .monograph-visual img,
     .monograph.table-mode .monograph-visual img,
-    .monograph.vanity-mode .monograph-visual img {
+    .monograph.vanity-mode .monograph-visual img,
+    .monograph.sound-mode .monograph-visual img {
       max-height: 78vh;
       background: #f3efe6;
       filter: contrast(1.08) saturate(1.14);
@@ -590,7 +607,8 @@
     .ornament-filters,
     .table-filters,
     .cuisine-filters,
-    .vanity-filters {
+    .vanity-filters,
+    .sound-filters {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -608,7 +626,8 @@
     .ornament-filters button,
     .table-filters button,
     .cuisine-filters button,
-    .vanity-filters button {
+    .vanity-filters button,
+    .sound-filters button {
       border: 0;
       background: transparent;
       color: inherit;
@@ -622,14 +641,16 @@
     .ornament-filters button.active,
     .table-filters button.active,
     .cuisine-filters button.active,
-    .vanity-filters button.active {
+    .vanity-filters button.active,
+    .sound-filters button.active {
       color: #151412;
     }
 
     .ornament-filters button.active::after,
     .table-filters button.active::after,
     .cuisine-filters button.active::after,
-    .vanity-filters button.active::after {
+    .vanity-filters button.active::after,
+    .sound-filters button.active::after {
       content: "";
       position: absolute;
       left: 50%;
@@ -644,7 +665,8 @@
     .ornament-filters .dot-sep,
     .table-filters .dot-sep,
     .cuisine-filters .dot-sep,
-    .vanity-filters .dot-sep {
+    .vanity-filters .dot-sep,
+    .sound-filters .dot-sep {
       opacity: 0.55;
       padding: 0 10px;
       letter-spacing: 0;
@@ -734,7 +756,7 @@
     }
 
     @media (max-width: 1024px) {
-      #album, #ornaments, #vanity, #table, #cuisine { padding: 8px 28px 56px; }
+      #album, #ornaments, #vanity, #table, #cuisine, #sound { padding: 8px 28px 56px; }
       .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 22px; }
     }
 
@@ -744,7 +766,7 @@
       .masthead h1 { letter-spacing: 0.02em; }
       .masthead-sub { letter-spacing: 0.16em; }
       .masthead-mark { margin-top: 16px; max-width: 200px; }
-      #album, #ornaments, #vanity, #table, #cuisine { padding: 4px 16px 48px; }
+      #album, #ornaments, #vanity, #table, #cuisine, #sound { padding: 4px 16px 48px; }
       .tier { margin-bottom: 28px; }
       .tier-grid { grid-template-columns: 1fr; gap: 24px; }
       .name { font-size: 26px; }
@@ -754,8 +776,8 @@
       .monograph-section p { font-size: 18px; }
       .monograph-section.epitaph p { font-size: 24px; }
       .monograph-nav { flex-direction: column; }
-      .ornament-filters, .table-filters, .cuisine-filters, .vanity-filters { padding: 0 16px 8px; font-size: 13px; letter-spacing: 0.08em; }
-      .ornament-filters .dot-sep, .table-filters .dot-sep, .cuisine-filters .dot-sep, .vanity-filters .dot-sep { padding: 0 7px; }
+      .ornament-filters, .table-filters, .cuisine-filters, .vanity-filters, .sound-filters { padding: 0 16px 8px; font-size: 13px; letter-spacing: 0.08em; }
+      .ornament-filters .dot-sep, .table-filters .dot-sep, .cuisine-filters .dot-sep, .vanity-filters .dot-sep, .sound-filters .dot-sep { padding: 0 7px; }
       .site-tabs { max-width: calc(100% - 24px); flex-wrap: wrap; justify-content: flex-end; }
     }
   </style>
@@ -771,6 +793,8 @@
     <a href="#table" id="tab-table">Table</a>
     <span class="dot-sep" aria-hidden="true">·</span>
     <a href="#cuisine" id="tab-cuisine">Cuisine</a>
+    <span class="dot-sep" aria-hidden="true">·</span>
+    <a href="#sound" id="tab-sound">Sound</a>
   </nav>
 
   <div class="view active" id="view-masters">
@@ -886,6 +910,30 @@
     <main id="cuisine" class="album-grid" aria-label="Joseon cuisine"></main>
   </div>
 
+  <div class="view" id="view-sound">
+    <header class="masthead">
+      <h1>Resonance of Joseon</h1>
+      <p class="masthead-sub">The Eight Materials (Pal-eum), Royal Court Music, Folk Percussion &amp; Sacred Sounds · 1392–1897</p>
+      <div class="masthead-mark" aria-hidden="true">
+        <span></span>
+        <div class="masthead-seal">樂</div>
+        <span></span>
+      </div>
+    </header>
+    <nav class="sound-filters" id="sound-filters" aria-label="Sound categories">
+      <button type="button" class="active" data-filter="All">All</button>
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <button type="button" data-filter="Percussion &amp; Folk">Percussion &amp; Folk</button>
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <button type="button" data-filter="Strings (Silk)">Strings (Silk)</button>
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <button type="button" data-filter="Winds (Bamboo)">Winds (Bamboo)</button>
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <button type="button" data-filter="Metal, Stone &amp; Sacred">Metal, Stone &amp; Sacred</button>
+    </nav>
+    <main id="sound" class="album-grid" aria-label="Joseon instruments and sacred sound"></main>
+  </div>
+
   <div class="monograph" id="monograph" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="monograph-name">
     <div class="monograph-sheet" id="monograph-sheet">
       <button class="monograph-close" id="monograph-close" type="button" aria-label="Close monograph">&times;</button>
@@ -947,6 +995,7 @@
   <script src="assets/data/vanity.js"></script>
   <script src="assets/data/table.js"></script>
   <script src="assets/data/cuisine.js"></script>
+  <script src="assets/data/sound.js"></script>
   <script>
     const commons = (file, width) => {
       if (/^https?:\/\//i.test(file)) return file;
@@ -978,7 +1027,9 @@
       camellia: ["#b06a24", "#d4a054", "#7a1f24"],
       mugwort: ["#2f6b58", "#7aa88a", "#c4a15a"],
       loess: ["#8a6230", "#c4a15a", "#6b4a2b"],
-      nacre: ["#2a2724", "#8d9096", "#c4b49a"]
+      nacre: ["#2a2724", "#8d9096", "#c4b49a"],
+      bamboo: ["#2f6b58", "#7aa88a", "#c4a15a"],
+      bronze: ["#3f6b62", "#7a9a78", "#c4a15a"]
     };
 
     const artists = window.JOSEON_ARTISTS || [];
@@ -986,11 +1037,13 @@
     const vanity = window.JOSEON_VANITY || [];
     const tableware = window.JOSEON_TABLE || [];
     const cuisine = window.JOSEON_CUISINE || [];
+    const sound = window.JOSEON_SOUND || [];
     const album = document.getElementById("album");
     const ornamentAlbum = document.getElementById("ornaments");
     const vanityAlbum = document.getElementById("vanity");
     const tableAlbum = document.getElementById("table");
     const cuisineAlbum = document.getElementById("cuisine");
+    const soundAlbum = document.getElementById("sound");
     const monograph = document.getElementById("monograph");
     const sheet = document.getElementById("monograph-sheet");
     const image = document.getElementById("monograph-image");
@@ -1006,6 +1059,8 @@
     let filteredTable = tableware.slice();
     let cuisineFilter = "All";
     let filteredCuisine = cuisine.slice();
+    let soundFilter = "All";
+    let filteredSound = sound.slice();
 
     function markFallback(card) {
       card.classList.add("is-fallback");
@@ -1045,7 +1100,8 @@
       const vanityMode = currentView === "vanity";
       const tableMode = currentView === "table";
       const cuisineMode = currentView === "cuisine";
-      const archiveMode = ornamentMode || vanityMode || tableMode || cuisineMode;
+      const soundMode = currentView === "sound";
+      const archiveMode = ornamentMode || vanityMode || tableMode || cuisineMode || soundMode;
       document.getElementById("monograph-name").textContent = artist.name;
       document.getElementById("monograph-ho").textContent = artist.ho;
       document.getElementById("monograph-hanja").textContent = artist.hanja || "";
@@ -1054,24 +1110,25 @@
       document.getElementById("monograph-work").textContent = artist.work;
       document.getElementById("monograph-collection").textContent = artist.collection;
       document.getElementById("monograph-epitaph").textContent = artist.epitaph;
-      document.getElementById("monograph-origin").textContent = vanityMode ? artist.court : (cuisineMode ? artist.table : (tableMode ? artist.purpose : (ornamentMode ? artist.who : artist.origin)));
+      document.getElementById("monograph-origin").textContent = soundMode ? artist.stage : (vanityMode ? artist.court : (cuisineMode ? artist.table : (tableMode ? artist.purpose : (ornamentMode ? artist.who : artist.origin))));
       document.getElementById("monograph-masterpiece").textContent = archiveMode ? artist.craft : artist.masterpiece;
-      document.getElementById("monograph-trials").textContent = vanityMode || cuisineMode ? artist.philosophy : (tableMode ? artist.aesthetic : (ornamentMode ? artist.symbolism : artist.trials));
+      document.getElementById("monograph-trials").textContent = soundMode || vanityMode || cuisineMode ? artist.philosophy : (tableMode ? artist.aesthetic : (ornamentMode ? artist.symbolism : artist.trials));
       document.getElementById("monograph-legacy").textContent = artist.legacy;
       document.getElementById("monograph-fallback-title").textContent = artist.work;
       document.getElementById("monograph-fallback-seal").textContent = artist.seal;
-      document.getElementById("monograph-kicker").textContent = vanityMode ? "Vanity Archive" : (cuisineMode ? "Cuisine Archive" : (tableMode ? "Table Archive" : (ornamentMode ? "Courtly Archive" : "Editorial Monograph")));
-      document.getElementById("section-origin-title").textContent = vanityMode ? "Court, Estate & Village" : (cuisineMode ? "On the Royal Table" : (tableMode ? "Purpose & Ritual" : (ornamentMode ? "Who Used It" : "The Origin & Birth")));
-      document.getElementById("section-masterpiece-title").textContent = vanityMode ? "Natural Ingredients & Craft" : (cuisineMode ? "Ingredients & Craft" : (archiveMode ? "Craftsmanship & Materials" : "The Masterpiece & Secret"));
-      document.getElementById("section-trials-title").textContent = vanityMode ? "Philosophy of Inner Radiance" : (cuisineMode ? "Philosophy (Obangsaek & Yaksikdongwon)" : (tableMode ? "Aesthetic Philosophy" : (ornamentMode ? "Hidden Symbolism" : "Trials & Final Chapter")));
+      document.getElementById("monograph-kicker").textContent = soundMode ? "Sound Archive" : (vanityMode ? "Vanity Archive" : (cuisineMode ? "Cuisine Archive" : (tableMode ? "Table Archive" : (ornamentMode ? "Courtly Archive" : "Editorial Monograph"))));
+      document.getElementById("section-origin-title").textContent = soundMode ? "Context & Stage" : (vanityMode ? "Court, Estate & Village" : (cuisineMode ? "On the Royal Table" : (tableMode ? "Purpose & Ritual" : (ornamentMode ? "Who Used It" : "The Origin & Birth"))));
+      document.getElementById("section-masterpiece-title").textContent = soundMode ? "Pal-eum Material & Craft" : (vanityMode ? "Natural Ingredients & Craft" : (cuisineMode ? "Ingredients & Craft" : (archiveMode ? "Craftsmanship & Materials" : "The Masterpiece & Secret")));
+      document.getElementById("section-trials-title").textContent = soundMode ? "Timbre & Philosophy" : (vanityMode ? "Philosophy of Inner Radiance" : (cuisineMode ? "Philosophy (Obangsaek & Yaksikdongwon)" : (tableMode ? "Aesthetic Philosophy" : (ornamentMode ? "Hidden Symbolism" : "Trials & Final Chapter"))));
       document.querySelector("#monograph .monograph-section:last-of-type h2").textContent = vanityMode ? "Legacy in K-Beauty Today" : (archiveMode ? "Legacy Today" : "Why Joseon Matters Today");
-      document.getElementById("monograph-prev").innerHTML = vanityMode ? "&larr; Previous Piece" : (cuisineMode ? "&larr; Previous Dish" : (tableMode ? "&larr; Previous Vessel" : (ornamentMode ? "&larr; Previous Ornament" : "&larr; Previous Artist")));
-      document.getElementById("monograph-next").innerHTML = vanityMode ? "Next Piece &rarr;" : (cuisineMode ? "Next Dish &rarr;" : (tableMode ? "Next Vessel &rarr;" : (ornamentMode ? "Next Ornament &rarr;" : "Next Artist &rarr;")));
+      document.getElementById("monograph-prev").innerHTML = soundMode ? "&larr; Previous Instrument" : (vanityMode ? "&larr; Previous Piece" : (cuisineMode ? "&larr; Previous Dish" : (tableMode ? "&larr; Previous Vessel" : (ornamentMode ? "&larr; Previous Ornament" : "&larr; Previous Artist"))));
+      document.getElementById("monograph-next").innerHTML = soundMode ? "Next Instrument &rarr;" : (vanityMode ? "Next Piece &rarr;" : (cuisineMode ? "Next Dish &rarr;" : (tableMode ? "Next Vessel &rarr;" : (ornamentMode ? "Next Ornament &rarr;" : "Next Artist &rarr;"))));
       image.alt = artist.name + ", " + artist.work;
       monograph.classList.toggle("ornament-mode", ornamentMode);
       monograph.classList.toggle("vanity-mode", vanityMode);
       monograph.classList.toggle("table-mode", tableMode);
       monograph.classList.toggle("cuisine-mode", cuisineMode);
+      monograph.classList.toggle("sound-mode", soundMode);
       applyFallbackPalette(document.getElementById("monograph-fallback"), artist);
 
       monograph.classList.remove("is-fallback");
@@ -1106,6 +1163,7 @@
         monograph.classList.remove("vanity-mode");
         monograph.classList.remove("table-mode");
         monograph.classList.remove("cuisine-mode");
+        monograph.classList.remove("sound-mode");
         image.removeAttribute("src");
         if (lastFocus && lastFocus.focus) lastFocus.focus();
       }, 280);
@@ -1141,7 +1199,7 @@
       bindItemImage(
         img,
         item,
-        currentView === "ornaments" || currentView === "vanity" || currentView === "table" || currentView === "cuisine" || item.category ? 1200 : 800,
+        currentView === "ornaments" || currentView === "vanity" || currentView === "table" || currentView === "cuisine" || currentView === "sound" || item.category ? 1200 : 800,
         false,
         function () { markFallback(card); }
       );
@@ -1280,29 +1338,54 @@
       cuisineAlbum.appendChild(section);
     }
 
+    function renderSound() {
+      soundAlbum.innerHTML = "";
+      filteredSound = soundFilter === "All"
+        ? sound.slice()
+        : sound.filter(function (item) { return item.category === soundFilter; });
+      const section = document.createElement("section");
+      section.className = "tier";
+      section.setAttribute("aria-label", "Joseon instruments and sacred sound");
+      const grid = document.createElement("div");
+      grid.className = "tier-grid";
+      filteredSound.forEach((item, index) => {
+        grid.appendChild(makeCard(item, index, function (i) {
+          currentItems = filteredSound;
+          currentView = "sound";
+          openMonograph(i);
+        }));
+      });
+      section.appendChild(grid);
+      soundAlbum.appendChild(section);
+    }
+
     function setView(view) {
-      currentView = view === "ornaments" || view === "vanity" || view === "table" || view === "cuisine" ? view : "masters";
-      currentItems = currentView === "ornaments" ? filteredOrnaments : (currentView === "vanity" ? filteredVanity : (currentView === "table" ? filteredTable : (currentView === "cuisine" ? filteredCuisine : artists)));
+      currentView = view === "ornaments" || view === "vanity" || view === "table" || view === "cuisine" || view === "sound" ? view : "masters";
+      currentItems = currentView === "ornaments" ? filteredOrnaments : (currentView === "vanity" ? filteredVanity : (currentView === "table" ? filteredTable : (currentView === "cuisine" ? filteredCuisine : (currentView === "sound" ? filteredSound : artists))));
       const mastersView = document.getElementById("view-masters");
       const ornamentsView = document.getElementById("view-ornaments");
       const vanityView = document.getElementById("view-vanity");
       const tableView = document.getElementById("view-table");
       const cuisineView = document.getElementById("view-cuisine");
+      const soundView = document.getElementById("view-sound");
       mastersView.classList.toggle("active", currentView === "masters");
       ornamentsView.classList.toggle("active", currentView === "ornaments");
       vanityView.classList.toggle("active", currentView === "vanity");
       tableView.classList.toggle("active", currentView === "table");
       cuisineView.classList.toggle("active", currentView === "cuisine");
+      soundView.classList.toggle("active", currentView === "sound");
       mastersView.setAttribute("aria-hidden", currentView === "masters" ? "false" : "true");
       ornamentsView.setAttribute("aria-hidden", currentView === "ornaments" ? "false" : "true");
       vanityView.setAttribute("aria-hidden", currentView === "vanity" ? "false" : "true");
       tableView.setAttribute("aria-hidden", currentView === "table" ? "false" : "true");
       cuisineView.setAttribute("aria-hidden", currentView === "cuisine" ? "false" : "true");
+      soundView.setAttribute("aria-hidden", currentView === "sound" ? "false" : "true");
       document.getElementById("tab-masters").classList.toggle("active", currentView === "masters");
       document.getElementById("tab-ornaments").classList.toggle("active", currentView === "ornaments");
       document.getElementById("tab-vanity").classList.toggle("active", currentView === "vanity");
       document.getElementById("tab-table").classList.toggle("active", currentView === "table");
       document.getElementById("tab-cuisine").classList.toggle("active", currentView === "cuisine");
+      document.getElementById("tab-sound").classList.toggle("active", currentView === "sound");
       if (monograph.classList.contains("open")) closeMonograph();
       window.scrollTo(0, 0);
     }
@@ -1312,6 +1395,7 @@
       if (location.hash === "#vanity") return "vanity";
       if (location.hash === "#table") return "table";
       if (location.hash === "#cuisine") return "cuisine";
+      if (location.hash === "#sound") return "sound";
       return "masters";
     }
 
@@ -1388,11 +1472,23 @@
       currentItems = filteredCuisine;
     });
 
+    document.getElementById("sound-filters").addEventListener("click", function (e) {
+      const button = e.target.closest("button[data-filter]");
+      if (!button) return;
+      soundFilter = button.getAttribute("data-filter");
+      document.querySelectorAll("#sound-filters button").forEach(function (btn) {
+        btn.classList.toggle("active", btn === button);
+      });
+      renderSound();
+      currentItems = filteredSound;
+    });
+
     renderArtists();
     renderOrnaments();
     renderVanity();
     renderTable();
     renderCuisine();
+    renderSound();
     setView(viewFromHash());
   </script>
 </body>
