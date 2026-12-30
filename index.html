@@ -176,6 +176,10 @@
       align-items: stretch;
     }
 
+    .masters-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
     .card {
       position: relative;
       display: flex;
@@ -944,10 +948,14 @@
   <script src="assets/data/table.js"></script>
   <script src="assets/data/cuisine.js"></script>
   <script>
-    const commons = (file, width) =>
-      "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=" + (width || 800);
-    const commonsLarge = (file, width) =>
-      "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=" + (width || 1400);
+    const commons = (file, width) => {
+      if (/^https?:\/\//i.test(file)) return file;
+      return "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=" + (width || 800);
+    };
+    const commonsLarge = (file, width) => {
+      if (/^https?:\/\//i.test(file)) return file;
+      return "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=" + (width || 1400);
+    };
     const fallbackPalette = {
       red: ["#9e2a2b", "#c45c4a", "#7a1f28"],
       jade: ["#2f6b58", "#7aa88a", "#c4a15a"],
@@ -1172,23 +1180,20 @@
 
     function renderArtists() {
       album.innerHTML = "";
-      [1, 2, 3, 4].forEach((tier) => {
-        const section = document.createElement("section");
-        section.className = "tier tier-" + tier;
-        section.setAttribute("aria-label", "Tier " + tier);
-        const grid = document.createElement("div");
-        grid.className = "tier-grid";
-        artists.forEach((artist, index) => {
-          if (artist.tier !== tier) return;
-          grid.appendChild(makeCard(artist, index, function (i) {
-            currentItems = artists;
-            currentView = "masters";
-            openMonograph(i);
-          }));
-        });
-        section.appendChild(grid);
-        album.appendChild(section);
+      const section = document.createElement("section");
+      section.className = "tier";
+      section.setAttribute("aria-label", "34 Masters of Joseon");
+      const grid = document.createElement("div");
+      grid.className = "tier-grid masters-grid";
+      artists.forEach((artist, index) => {
+        grid.appendChild(makeCard(artist, index, function (i) {
+          currentItems = artists;
+          currentView = "masters";
+          openMonograph(i);
+        }));
       });
+      section.appendChild(grid);
+      album.appendChild(section);
     }
 
     function renderOrnaments() {
